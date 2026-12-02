@@ -75,7 +75,7 @@
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--dim); border: 1px solid rgba(255,255,255,0.12); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 28px; text-decoration: none; transition: all 0.2s; }
     .btn-outline:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
     .hero-video { border-radius: 4px; overflow: hidden; aspect-ratio: 16/9; background: #070910; border: 1px solid var(--border); }
-    .hero-video iframe { width: 100%; height: 100%; display: block; }
+    .hero-video iframe, .hero-video video { width: 100%; height: 100%; display: block; object-fit: cover; }
     .hero-note { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 10px; letter-spacing: 0.06em; }
 
     /* ── STRIP ── */
@@ -244,9 +244,9 @@
     </div>
     <div>
       <div class="hero-video">
-        <iframe src="https://www.youtube.com/embed/sbnxDtq3aHU?si=vynzsHEN16zjGV7Q" title="Demo GESAC" allowfullscreen></iframe>
+        <video controls playsinline preload="metadata" poster="/static/videos/gesac_condominos_poster.jpg"><source src="/static/videos/gesac_condominos.mp4" type="video/mp4">Tu navegador no soporta video HTML5.</video>
       </div>
-      <p class="hero-note">Video demostrativo del sistema — GESAC Gestor Administrativo Condominal</p>
+      <p class="hero-note">Video demostrativo con datos de ejemplo — GESAC Condominios</p>
     </div>
   </div>
 </section>
@@ -967,12 +967,12 @@
 
     <!-- Apps -->
     <div class="beta-apps">
-      <!-- GESAC Condóminos -->
+      <!-- GESAC Condominios -->
       <div class="beta-app-card">
         <div class="beta-app-header">
           <div class="beta-app-icon purple">🏢</div>
           <div>
-            <div class="beta-app-name">GESAC Condóminos</div>
+            <div class="beta-app-name">GESAC Condominios</div>
             <div class="beta-app-category">Gestión Condominal</div>
           </div>
         </div>
@@ -987,7 +987,7 @@
           <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.jaimeestrada.condominosapp" target="_blank">
             ▶ Google Play
           </a>
-          <button class="btn-beta" onclick="openBetaForm('GESAC Condóminos')">
+          <button class="btn-beta" onclick="openBetaForm('GESAC Condominios')">
            <a class="btn-beta" href="https://wa.me/525548822343?text=Hola%2C%20quiero%20ser%20tester%20de%20GESAC%20Cond%C3%B3minos%20%F0%9F%8F%A2%20Mi%20Gmail%20es%3A%20" target="_blank">
   💬 Ser tester
 </a>
