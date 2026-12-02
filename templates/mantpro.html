@@ -528,6 +528,15 @@
       .mp-benefits, .mp-plans { grid-template-columns: 1fr; }
       .mp-downloads { flex-direction: column; }
     }
+    /* ── VIDEO ── */
+    .video-section { padding: 70px 24px 20px; max-width: 1100px; margin: 0 auto; }
+    .video-head { max-width: 960px; margin: 0 auto 28px; }
+    .video-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 14px; }
+    .video-title { font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .video-frame { max-width: 960px; margin: 0 auto; border: 1px solid var(--border); background: #070910; position: relative; }
+    .video-frame::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); z-index: 2; }
+    .video-frame video { width: 100%; display: block; aspect-ratio: 16/9; background: #070910; }
+    .video-note { max-width: 960px; margin: 14px auto 0; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
   </style>
 </head>
 <body>
@@ -552,7 +561,7 @@
   <a class="mp-btn-primary" href="/beta" style="background:#15803d">▶ Descargar en Google Play</a>
   <a class="mp-btn-secondary" href="#mantpro-plans">💳 Ver planes</a>
   <a class="mp-btn-secondary" href="static/docs/MantPro.ppsx">📽️ Ver presentación</a>
-  <a class="mp-btn-secondary" href="static/videos/MantPro.mp4" target="_blank">📽️ Ver Video</a>
+  <a class="mp-btn-secondary" href="#video">📽️ Ver Video</a>
 </div>
     </div>
     <div class="hero-card">
@@ -564,6 +573,20 @@
       </div>
     </div>
   </main>
+
+  <section class="video-section" id="video">
+    <div class="video-head">
+      <div class="video-label">Míralo en acción</div>
+      <h2 class="video-title">GESAC Mantenimientos<br>en video</h2>
+    </div>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="/static/videos/MantPro_poster.jpg">
+        <source src="/static/videos/MantPro.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+    <p class="video-note">Video demostrativo de la aplicación.</p>
+  </section>
 
   <section id="mantpro" class="page-section">
     <div class="mp-inner">
