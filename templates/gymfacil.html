@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymFácil — Sistema para administrar gimnasios en México</title>
+  <meta name="description" content="GymFácil: sistema web para administrar gimnasios en México. Socios, membresías, cobros, check-in con QR, prospectos, horarios y sitio web propio. 10 días gratis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0a0c10;
+      --accent: #c8ff00;
+      --gym: #ff8a3d;          /* color propio de GymFácil */
+      --gym-deep: #d9560f;
+      --muted: #6b7280;
+      --border: rgba(255,255,255,0.08);
+      --mono: 'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --serif: 'Instrument Serif', serif;
+      --text: #e8e6e1;
+      --dim: rgba(232,230,225,0.55);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--text); font-family: var(--display); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: sticky; top: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; height: 64px; background: rgba(10,12,16,0.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark { width: 28px; height: 28px; background: var(--accent); display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); flex-shrink: 0; }
+    .nav-logo-mark span { font-family: var(--display); font-size: 12px; font-weight: 800; color: #0a0c10; }
+    .nav-logo-text { font-family: var(--mono); font-size: 11px; color: rgba(232,230,225,0.55); letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-logo-text strong { color: var(--text); font-weight: 400; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-link { font-family: var(--mono); font-size: 11px; color: rgba(232,230,225,0.45); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; border-radius: 3px; transition: color 0.15s, background 0.15s; }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-back { display: flex; align-items: center; gap: 8px; }
+    .nav-back svg { width: 13px; height: 13px; }
+    .nav-cta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #0a0c10; background: var(--accent); padding: 9px 22px; text-decoration: none; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); transition: background 0.15s; margin-left: 8px; }
+    .nav-cta:hover { background: #d4ff26; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; height: 1px; background: rgba(232,230,225,0.5); }
+    .nav-hamburger span:nth-child(1), .nav-hamburger span:nth-child(2) { width: 20px; }
+    .nav-hamburger span:nth-child(3) { width: 12px; background: var(--accent); }
+    .nav-mobile { display: none; flex-direction: column; background: rgba(10,12,16,0.98); border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { display: block; padding: 14px 24px; font-family: var(--mono); font-size: 12px; color: rgba(232,230,225,0.55); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .nav-mobile .nav-cta { margin: 12px 24px 0; text-align: center; }
+
+    /* ── HERO ── */
+    .hero { position: relative; overflow: hidden; padding: 100px 60px 80px; border-bottom: 1px solid var(--border); }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 80% 30%, rgba(255,138,61,0.09) 0%, transparent 65%), radial-gradient(ellipse 50% 40% at 5% 80%, rgba(200,255,0,0.04) 0%, transparent 55%), var(--ink); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1180px; }
+    .hero-badge { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .badge-line { width: 32px; height: 1px; background: var(--gym); }
+    .badge-text { font-family: var(--mono); font-size: 11px; color: var(--gym); letter-spacing: 0.2em; text-transform: uppercase; }
+    .hero-title { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; margin-bottom: 28px; }
+    .hero-title em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gym); }
+    .hero-desc { font-size: 15px; line-height: 1.75; color: var(--dim); margin-bottom: 36px; max-width: 500px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-gym { display: inline-flex; align-items: center; gap: 8px; background: var(--gym); color: #0a0c10; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 28px; text-decoration: none; transition: background 0.2s; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+    .btn-gym:hover { background: #a3cdff; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--dim); border: 1px solid rgba(255,255,255,0.12); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 28px; text-decoration: none; transition: all 0.2s; }
+    .btn-outline:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+    /* Calendar mock */
+    .mock { background: #0d1117; border: 1px solid rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+    .mock::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gym); }
+    .mock-head { padding: 22px 24px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .mock-title { font-size: 17px; font-weight: 700; }
+    .mock-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+    .chip { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 9px; border: 1px solid; white-space: nowrap; }
+    .chip.blue { color: var(--gym); border-color: rgba(255,138,61,0.4); }
+    .chip.amber { color: #ef9f27; border-color: rgba(239,159,39,0.4); }
+    .chip.green { color: var(--accent); border-color: rgba(200,255,0,0.35); }
+    .mock-table { padding: 0 24px 8px; }
+    .mock-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: var(--dim); }
+    .mock-row.head { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .mock-row b { color: var(--text); font-weight: 600; font-family: var(--mono); font-size: 12px; }
+    .mock-foot { padding: 14px 24px 18px; font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    /* ── STRIP ── */
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); }
+    .strip-item { padding: 32px 60px; border-right: 1px solid var(--border); }
+    .strip-item:last-child { border-right: none; }
+    .strip-num { font-size: 36px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+    .strip-num span { color: var(--gym); }
+    .strip-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.6; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 100px 60px; }
+    .dark-section { background: #070910; padding: 100px 60px; }
+    .sec-label { font-family: var(--mono); font-size: 11px; color: var(--gym); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 18px; }
+    .sec-title { font-size: clamp(32px, 3.5vw, 52px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+    .sec-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 60px; }
+    .sec-desc { max-width: 380px; font-size: 15px; line-height: 1.7; color: var(--dim); align-self: flex-end; }
+
+    .modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+    .module { background: var(--ink); padding: 38px 32px; transition: background 0.3s; position: relative; overflow: hidden; }
+    .module:hover { background: #0d1117; }
+    .module::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gym); transition: height 0.4s cubic-bezier(0.25,1,0.5,1); }
+    .module:hover::before { height: 100%; }
+    .module-icon { width: 44px; height: 44px; border: 1px solid rgba(255,138,61,0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--gym); }
+    .module-icon svg { width: 20px; height: 20px; }
+    .module-name { font-size: 17px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .module-desc { font-size: 13px; line-height: 1.65; color: var(--dim); }
+
+    /* Integración */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+    .flow-step { background: var(--ink); padding: 44px 32px; }
+    .flow-num { font-family: var(--mono); font-size: 56px; font-weight: 300; color: rgba(255,138,61,0.18); line-height: 1; margin-bottom: 24px; }
+    .flow-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+    .flow-desc { font-size: 13px; line-height: 1.7; color: var(--dim); }
+    .flow-note { margin-top: 28px; padding: 22px 26px; border-left: 3px solid var(--gym); background: rgba(255,138,61,0.05); font-size: 14px; line-height: 1.7; color: rgba(232,230,225,0.75); }
+    .flow-note strong { color: var(--gym); }
+
+    /* Comparativo */
+    .cmp { border: 1px solid var(--border); }
+    .cmp-row { display: grid; grid-template-columns: 1.1fr 1.2fr 1.2fr; border-top: 1px solid var(--border); }
+    .cmp-row:first-child { border-top: none; }
+    .cmp-cell { padding: 22px 28px; font-size: 14px; line-height: 1.6; color: var(--dim); border-right: 1px solid var(--border); }
+    .cmp-cell:last-child { border-right: none; color: var(--text); background: rgba(255,138,61,0.04); }
+    .cmp-cell.k { color: var(--text); font-weight: 700; }
+    .cmp-row.head .cmp-cell { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .cmp-row.head .cmp-cell:last-child { color: var(--gym); }
+    .cmp-note { margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* ── CTA ── */
+    .cta-banner { background: linear-gradient(135deg, #1b3a6b, #d9560f); padding: 80px 60px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .cta-text { font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; max-width: 600px; color: white; }
+    .cta-text em { font-family: var(--serif); font-style: italic; font-weight: 400; color: #cfe5ff; }
+    .cta-group { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; background: white; color: #7a2e06; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 32px; text-decoration: none; transition: background 0.2s; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+    .btn-white:hover { background: #fff1e6; }
+    .cta-note { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; }
+
+    footer { padding: 40px 60px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-link { font-family: var(--mono); font-size: 11px; color: rgba(255,138,61,0.6); text-decoration: none; transition: color 0.15s; }
+    .footer-link:hover { color: var(--gym); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.25,1,0.5,1) both; }
+    .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.22s; } .d3 { animation-delay: 0.34s; }
+
+    @media (max-width: 960px) {
+      .navbar { padding: 0 24px; }
+      .nav-link, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { padding: 60px 24px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .strip { grid-template-columns: 1fr; }
+      .strip-item { padding: 24px; border-right: none; border-bottom: 1px solid var(--border); }
+      .section, .dark-section { padding: 72px 24px; }
+      .modules-grid { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .cmp-row { grid-template-columns: 1fr; }
+      .cmp-cell { border-right: none; padding: 14px 20px; }
+      .cmp-row.head { display: none; }
+      .cmp-cell.k { padding-top: 22px; }
+      .cta-banner { padding: 60px 24px; }
+      footer { padding: 32px 24px; }
+    }
+    @media (max-width: 560px) { .modules-grid, .flow { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-mark"><span>SH</span></div>
+    <div class="nav-logo-text"><strong>SoftHeron</strong> / Tecnología</div>
+  </a>
+  <div class="nav-right">
+    <a href="#modulos" class="nav-link">Módulos</a>
+    <a href="#empezar" class="nav-link">Cómo empezar</a>
+    <a href="/" class="nav-link nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l7 7-7 7"/></svg>
+      Volver al inicio
+    </a>
+    <a href="https://gymfacil-production.up.railway.app" target="_blank" rel="noopener" class="nav-cta">Probar gratis →</a>
+    <button class="nav-hamburger" onclick="document.querySelector('.nav-mobile').classList.toggle('open')" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="#modulos">Módulos</a>
+  <a href="#empezar">Cómo empezar</a>
+  <a href="/">← Volver al inicio</a>
+  <a href="https://gymfacil-production.up.railway.app" target="_blank" rel="noopener" class="nav-cta">Probar gratis →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge fade-up">
+        <div class="badge-line"></div>
+        <div class="badge-text">Para gimnasios en México</div>
+      </div>
+      <h1 class="hero-title fade-up d1">
+        Tu gimnasio,<br><em>fácil de manejar.</em>
+      </h1>
+      <p class="hero-desc fade-up d2">
+        Sistema web para administrar tu gimnasio: socios y membresías, cobros, check-in con QR, prospectos y horarios, con tu propia página web incluida. Sencillo de usar y en pesos mexicanos.
+      </p>
+      <div class="hero-ctas fade-up d3">
+        <a href="https://gymfacil-production.up.railway.app" target="_blank" rel="noopener" class="btn-gym">Probar 10 días gratis →</a>
+        <a href="#modulos" class="btn-outline">Ver qué incluye</a>
+      </div>
+    </div>
+
+    <div class="mock fade-up d2">
+      <div class="mock-head">
+        <div>
+          <div class="mock-title">Check-in de hoy</div>
+          <div class="mock-sub">Búsqueda por nombre o QR</div>
+        </div>
+        <span class="chip blue">En vivo</span>
+      </div>
+      <div class="mock-table">
+        <div class="mock-row head"><span>Socio</span><span>Plan</span><span></span><span>Estatus</span></div>
+        <div class="mock-row"><span>Alejandro P.</span><b>Mensual</b><span></span><span class="chip green">Vigente</span></div>
+        <div class="mock-row"><span>Carolina M.</span><b>Trimestral</b><span></span><span class="chip green">Vigente</span></div>
+        <div class="mock-row"><span>Rodrigo S.</span><b>Mensual</b><span></span><span class="chip amber">Vence hoy</span></div>
+        <div class="mock-row"><span>Daniela R.</span><b>Anual</b><span></span><span class="chip green">Vigente</span></div>
+      </div>
+      <div class="mock-foot">Datos de ejemplo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRIP ── -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-num">10<span> días gratis</span></div><div class="strip-label">Para probarlo con tu gimnasio, sin compromiso</div></div>
+  <div class="strip-item"><div class="strip-num">QR<span> en la entrada</span></div><div class="strip-label">Check-in rápido y credencial digital para tus socios</div></div>
+  <div class="strip-item"><div class="strip-num">100<span>% web</span></div><div class="strip-label">Se usa desde el navegador, sin instalar nada</div></div>
+</div>
+
+<!-- ── MÓDULOS ── -->
+<section class="section" id="modulos">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">¿Qué incluye?</div>
+      <h2 class="sec-title">Todo lo que tu<br>gimnasio necesita</h2>
+    </div>
+    <p class="sec-desc">Intuitivo y sencillo: pensado para que recepción lo aprenda en un día.</p>
+  </div>
+
+  <div class="modules-grid">
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M17 11a3 3 0 100-6M21.5 19c0-2.5-1.8-4.4-4-5"/></svg></div>
+      <div class="module-name">Socios y membresías</div>
+      <p class="module-desc">Alta de socios, planes y vigencias. Ve de un vistazo quién está al corriente y a quién le toca renovar.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10.5h19M6.5 15h4"/></svg></div>
+      <div class="module-name">Cobros y caja</div>
+      <p class="module-desc">Registra pagos de membresías y otros cobros, y consulta el corte de caja por periodo.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3M8 8h3v3H8zM13 13h3v3h-3z"/></svg></div>
+      <div class="module-name">Check-in con búsqueda o QR</div>
+      <p class="module-desc">Registra la entrada del socio buscándolo por nombre o escaneando su QR, y sabe al instante si su membresía está vigente.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></div>
+      <div class="module-name">Prospectos</div>
+      <p class="module-desc">Captura a quienes piden informes desde tu sitio o WhatsApp y dales seguimiento hasta que se inscriban.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+      <div class="module-name">Planes y horarios de clases</div>
+      <p class="module-desc">Define tus planes con precio y duración, y publica el horario semanal de tus clases.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="module-name">Equipo y permisos</div>
+      <p class="module-desc">Dueño, administrador, recepción y coach, cada uno con lo que necesita ver y hacer.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+      <div class="module-name">Sitio web del gimnasio</div>
+      <p class="module-desc">Cada gimnasio recibe su propia página pública con planes, horarios y formulario para pedir informes.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+      <div class="module-name">Widget para tu página</div>
+      <p class="module-desc">Si ya tienes sitio, pega una línea de código y muestra tus planes, horarios y formulario de informes.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/></svg></div>
+      <div class="module-name">Credencial digital con QR</div>
+      <p class="module-desc">Tu socio lleva su credencial en el celular, lista para escanear en la entrada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CÓMO EMPEZAR ── -->
+<section class="dark-section" id="empezar">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Cómo empezar</div>
+      <h2 class="sec-title">Listo en<br>unos 20 minutos</h2>
+    </div>
+    <p class="sec-desc">Incluye guía de inicio rápido y manual de usuario para que tu equipo arranque sin complicaciones.</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">01</div><div class="flow-title">Crea tu cuenta</div><p class="flow-desc">Registra tu gimnasio y disfruta 10 días de prueba gratis.</p></div>
+    <div class="flow-step"><div class="flow-num">02</div><div class="flow-title">Configura</div><p class="flow-desc">Da de alta tus planes y el horario de tus clases.</p></div>
+    <div class="flow-step"><div class="flow-num">03</div><div class="flow-title">Registra y cobra</div><p class="flow-desc">Inscribe socios, cobra sus membresías y recibe a tu gente con el check-in.</p></div>
+    <div class="flow-step"><div class="flow-num">04</div><div class="flow-title">Activa tu membresía</div><p class="flow-desc">Al terminar la prueba, pagas por transferencia y subes tu comprobante.</p></div>
+  </div>
+  <div class="flow-note"><strong>Importante:</strong> si la membresía del sistema vence, tu información se conserva y puedes consultarla, descargarla y renovar; para seguir registrando se requiere pagar.</div>
+</section>
+
+<!-- ── COMPARATIVO ── -->
+<section class="section" id="comparativo">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Antes y después</div>
+      <h2 class="sec-title">Lo que cambia<br>en el día a día</h2>
+    </div>
+    <p class="sec-desc">Una referencia general de cómo se trabaja con libreta y hojas de Excel, frente a GymFácil.</p>
+  </div>
+  <div class="cmp">
+    <div class="cmp-row head"><div class="cmp-cell">Tema</div><div class="cmp-cell">Libreta y Excel</div><div class="cmp-cell">Con GymFácil</div></div>
+    <div class="cmp-row"><div class="cmp-cell k">Vigencia de membresías</div><div class="cmp-cell">Revisar a mano quién pagó</div><div class="cmp-cell">Estatus visible al registrar la entrada</div></div>
+    <div class="cmp-row"><div class="cmp-cell k">Entrada de socios</div><div class="cmp-cell">Lista en papel o de memoria</div><div class="cmp-cell">Búsqueda por nombre o escaneo de QR</div></div>
+    <div class="cmp-row"><div class="cmp-cell k">Cobros</div><div class="cmp-cell">Recibos sueltos</div><div class="cmp-cell">Pagos registrados y corte de caja</div></div>
+    <div class="cmp-row"><div class="cmp-cell k">Nuevos clientes</div><div class="cmp-cell">Mensajes que se pierden</div><div class="cmp-cell">Prospectos con seguimiento desde tu página</div></div>
+    <div class="cmp-row"><div class="cmp-cell k">Presencia en internet</div><div class="cmp-cell">Aparte, con otro proveedor</div><div class="cmp-cell">Página del gimnasio incluida</div></div>
+  </div>
+  <p class="cmp-note">Comparativo general; la operación de cada gimnasio puede variar.</p>
+</section>
+
+<!-- ── CTA ── -->
+<div class="cta-banner">
+  <div class="cta-text">Prueba GymFácil <em>10 días gratis</em> en tu gimnasio.</div>
+  <div class="cta-group">
+    <a href="https://wa.me/525548822343?text=Hola,%20me%20interesa%20una%20demostraci%C3%B3n%20de%20GymF%C3%A1cil" target="_blank" rel="noopener" class="btn-white">Pedir una demostración →</a>
+    <span class="cta-note">Sin tarjeta · sin compromiso</span>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-copy">© 2026 Innovación &amp; Tecnología — SoftHeron. GymFácil.</div>
+  <div style="display:flex;gap:24px;align-items:center;">
+    <a href="/" class="footer-link">← Volver a SoftHeron</a>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/525548822343" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;bottom:32px;right:32px;z-index:999;display:flex;align-items:center;justify-content:center;width:56px;height:56px;background:#25d366;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);transition:background 0.2s,transform 0.2s;" onmouseover="this.style.background='#1ebe5d';this.style.transform='translateY(-3px)'" onmouseout="this.style.background='#25d366';this.style.transform='translateY(0)'">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.103 1.508 5.83L.057 23.25a.75.75 0 00.92.921l5.4-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.725 9.725 0 01-4.964-1.362l-.355-.212-3.685.975.985-3.6-.232-.372A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+</body>
+</html>
