@@ -112,6 +112,10 @@ def politica():
 def gesac_campus():
     return render_template('gesac_campus.html')
 
+@app.route('/gymfacil')
+def gymfacil():
+    return render_template('gymfacil.html')
+
 @app.route('/gesac_leasing')
 def gesac_leasing():
     return render_template('gesac_leasing.html')
