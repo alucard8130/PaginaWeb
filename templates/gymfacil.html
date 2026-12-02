@@ -167,6 +167,13 @@
       footer { padding: 32px 24px; }
     }
     @media (max-width: 560px) { .modules-grid, .flow { grid-template-columns: 1fr; } }
+      /* ── VIDEO ── */
+    .video-section { padding: 100px 60px 40px; }
+    .video-frame { max-width: 960px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.1); background: #070910; position: relative; }
+    .video-frame::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--gym); z-index: 2; }
+    .video-frame video { width: 100%; display: block; aspect-ratio: 16/9; background: #070910; }
+    .video-note { max-width: 960px; margin: 14px auto 0; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    @media (max-width: 960px) { .video-section { padding: 72px 24px 24px; } }
   </style>
 </head>
 <body>
@@ -245,6 +252,24 @@
   <div class="strip-item"><div class="strip-num">QR<span> en la entrada</span></div><div class="strip-label">Check-in rápido y credencial digital para tus socios</div></div>
   <div class="strip-item"><div class="strip-num">100<span>% web</span></div><div class="strip-label">Se usa desde el navegador, sin instalar nada</div></div>
 </div>
+
+<!-- ── VIDEO ── -->
+<section class="video-section" id="video">
+  <div class="sec-header">
+    <div>
+      <div class="sec-label">Míralo en acción</div>
+      <h2 class="sec-title" style="margin-bottom:0">GymFácil<br>en 35 segundos</h2>
+    </div>
+    <p class="sec-desc">Socios, check-in con QR, cobros, prospectos y tu página web en un recorrido rápido.</p>
+  </div>
+  <div class="video-frame">
+    <video controls playsinline preload="metadata" poster="/static/videos/gymfacil_poster.jpg">
+      <source src="/static/videos/gymfacil.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+  </div>
+  <p class="video-note">Video demostrativo con datos de ejemplo.</p>
+</section>
 
 <!-- ── MÓDULOS ── -->
 <section class="section" id="modulos">
