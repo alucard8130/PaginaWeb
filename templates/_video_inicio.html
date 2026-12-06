@@ -1,0 +1,70 @@
+<!-- Video de lanzamiento de GESAC Checa: ventana al abrir el sitio (una vez por visita) y botón del hero para verlo de nuevo -->
+<style>
+  #video-inicio { display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(5,7,10,0.88); backdrop-filter: blur(4px); }
+  #video-inicio.abierto { display: flex; }
+  #video-inicio .vi-caja { position: relative; width: min(960px, 100%); background: #12151b; border: 1px solid rgba(255,255,255,0.12); padding: 14px 14px 18px; }
+  #video-inicio .vi-cerrar { position: absolute; top: -16px; right: -16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+    background: #0a0c10; color: #e8e6e1; font-size: 18px; line-height: 1; cursor: pointer; z-index: 2; }
+  #video-inicio .vi-cerrar:hover { background: var(--accent, #c8ff00); color: #0a0c10; }
+  #video-inicio video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  #video-inicio .vi-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  #video-inicio .vi-titulo { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent, #c8ff00); }
+  #video-inicio .vi-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+  #video-inicio .vi-btn { font-family: var(--mono, monospace); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 11px 18px;
+    border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #e8e6e1; cursor: pointer; text-decoration: none; }
+  #video-inicio .vi-btn:hover { border-color: #e8e6e1; }
+  #video-inicio .vi-btn.principal { background: var(--accent, #c8ff00); color: #0a0c10; border-color: var(--accent, #c8ff00); }
+  @media (max-width: 600px) { #video-inicio { padding: 12px; } #video-inicio .vi-cerrar { top: -10px; right: -4px; } }
+</style>
+
+<div id="video-inicio" role="dialog" aria-modal="true" aria-label="Video de lanzamiento de GESAC Checa" aria-hidden="true">
+  <div class="vi-caja">
+    <button type="button" class="vi-cerrar" id="vi-cerrar" aria-label="Cerrar video">&times;</button>
+    <video id="vi-video" controls playsinline preload="none" poster="/static/videos/gesac_checa_poster.jpg"></video>
+    <div class="vi-pie">
+      <div class="vi-titulo">Nuevo · GESAC Checa, reloj checador digital</div>
+      <div class="vi-acciones">
+        <button type="button" class="vi-btn" id="vi-sonido">Activar sonido</button>
+        <a href="#contacto" class="vi-btn principal" id="vi-demo">Quiero una demostración</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('video-inicio'), video = document.getElementById('vi-video');
+  var btnSonido = document.getElementById('vi-sonido'), ultimoFoco = null, FUENTE = '/static/videos/gesac_checa.mp4';
+  function evento(n) { try { if (window.gtag) gtag('event', n); } catch (e) {} }
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    if (!video.getAttribute('src')) { video.src = FUENTE; }
+    video.muted = true; btnSonido.style.display = '';
+    modal.classList.add('abierto'); modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var p = video.play(); if (p && p.catch) { p.catch(function () {}); }
+    document.getElementById('vi-cerrar').focus();
+    evento('video_checa_abierto');
+  }
+  function cerrar() {
+    video.pause(); video.removeAttribute('src'); video.load();
+    modal.classList.remove('abierto'); modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem('video_checa_visto', '1'); } catch (e) {}
+    if (ultimoFoco && ultimoFoco.focus) { ultimoFoco.focus(); }
+  }
+  btnSonido.addEventListener('click', function () { video.muted = false; video.play(); btnSonido.style.display = 'none'; });
+  video.addEventListener('volumechange', function () { if (!video.muted) { btnSonido.style.display = 'none'; } });
+  video.addEventListener('play', function () { evento('video_checa_play'); }, { once: true });
+  document.getElementById('vi-cerrar').addEventListener('click', cerrar);
+  document.getElementById('vi-demo').addEventListener('click', cerrar);
+  modal.addEventListener('click', function (e) { if (e.target === modal) { cerrar(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('abierto')) { cerrar(); } });
+  var boton = document.getElementById('abrir-video');
+  if (boton) { boton.addEventListener('click', abrir); }
+  // Se abre solo una vez por visita, ya cargada la página, para no frenar su carga
+  var visto = false; try { visto = sessionStorage.getItem('video_checa_visto') === '1'; } catch (e) {}
+  if (!visto) { window.addEventListener('load', function () { setTimeout(abrir, 1200); }); }
+})();
+</script>
