@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novedades — GESAC</title>
+  <meta name="description" content="Novedades de GESAC: portal del empleado, reloj checador alineado a la reforma de jornada 2026–2030, vacaciones con validación de saldo y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: sticky; top: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; height: 64px; background: rgba(10,12,16,0.94); border-bottom: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(16px); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark { width: 28px; height: 28px; background: #c8ff00; display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); flex-shrink: 0; }
+    .nav-logo-mark span { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 800; color: #0a0c10; }
+    .nav-logo-text { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(232,230,225,0.55); letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-logo-text strong { color: #e8e6e1; font-weight: 400; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-back { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(232,230,225,0.45); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; border-radius: 3px; transition: color 0.15s, background 0.15s; display: flex; align-items: center; gap: 8px; }
+    .nav-back:hover { color: #e8e6e1; background: rgba(255,255,255,0.05); }
+    .nav-back svg { width: 13px; height: 13px; }
+    .nav-cta-nav { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #0a0c10; background: #c8ff00; padding: 9px 22px; text-decoration: none; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); transition: background 0.15s; margin-left: 8px; }
+    .nav-cta-nav:hover { background: #d4ff26; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; height: 1px; background: rgba(232,230,225,0.5); }
+    .nav-hamburger span:nth-child(1) { width: 20px; }
+    .nav-hamburger span:nth-child(2) { width: 20px; }
+    .nav-hamburger span:nth-child(3) { width: 12px; background: #c8ff00; }
+    .nav-mobile { display: none; flex-direction: column; background: rgba(10,12,16,0.98); border-bottom: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(16px); padding-bottom: 16px; }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { display: block; padding: 14px 24px; font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(232,230,225,0.55); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .nav-mobile .nav-cta-nav { margin: 12px 24px 0; display: block; text-align: center; }
+    @media (max-width: 860px) { .navbar { padding: 0 24px; } .nav-back, .nav-cta-nav { display: none; } .nav-hamburger { display: flex; } }
+
+    :root {
+      --ink: #0a0c10;
+      --accent: #c8ff00;
+      --mid: #1a1f2e;
+      --muted: #6b7280;
+      --border: rgba(255,255,255,0.08);
+      --mono: 'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+      --serif: 'Instrument Serif', serif;
+      --text: #e8e6e1;
+      --text-dim: rgba(232,230,225,0.55);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 60px 80px;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,255,0,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 32px;
+    }
+    .badge-line { width: 32px; height: 1px; background: var(--accent); }
+    .badge-text {
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 0.94;
+      margin-bottom: 32px;
+    }
+
+    h1 em {
+      font-family: var(--serif); font-style: italic;
+      font-weight: 400; color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .meta-label {
+      font-family: var(--mono); font-size: 10px; color: var(--muted);
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .meta-value { font-size: 14px; color: var(--text); }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR INDEX ── */
+    .sidebar {
+      position: sticky; top: 85px;
+    }
+
+    .sidebar-title {
+      font-family: var(--mono); font-size: 10px; color: var(--muted);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+
+    .sidebar-nav a {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 12px;
+      color: var(--muted); text-decoration: none;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .sidebar-nav a:hover { color: var(--text); }
+    .sidebar-nav a.active { color: var(--accent); }
+
+    .sidebar-nav a .num {
+      font-size: 10px; color: rgba(200,255,0,0.4);
+      min-width: 20px;
+    }
+
+    /* ── CONTENT ── */
+    .content { min-width: 0; }
+
+    .policy-section {
+      margin-bottom: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .policy-section:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .section-num {
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 24px; line-height: 1.2;
+    }
+
+    p {
+      font-size: 15px; line-height: 1.8;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    p strong {
+      color: var(--text); font-weight: 600;
+    }
+
+    ul {
+      margin: 16px 0; padding-left: 0;
+      list-style: none;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    ul li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; line-height: 1.7; color: var(--text-dim);
+    }
+
+    ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); opacity: 0.6;
+      flex-shrink: 0; margin-top: 8px;
+    }
+
+    /* highlight box */
+    .highlight {
+      background: rgba(200,255,0,0.05);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .highlight p { color: rgba(232,230,225,0.75); margin: 0; font-size: 14px; }
+    .highlight strong { color: var(--accent); }
+
+    /* info box */
+    .info-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
+      margin: 24px 0;
+    }
+    .info-box-title {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* contact card */
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px;
+      margin-top: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .contact-row {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .contact-icon {
+      width: 36px; height: 36px; border: 1px solid rgba(200,255,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0;
+    }
+    .contact-icon svg { width: 16px; height: 16px; }
+    .contact-label {
+      font-family: var(--mono); font-size: 10px; color: var(--muted);
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .contact-val { font-size: 14px; color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 60px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 20px 24px; }
+      .hero { padding: 60px 24px 48px; }
+      .layout { grid-template-columns: 1fr; padding: 48px 24px; gap: 48px; }
+      .sidebar { position: static; }
+      footer { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-mark"><span>SH</span></div>
+    <div class="nav-logo-text"><strong>SoftHeron</strong> / Tecnología</div>
+  </a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l7 7-7 7"/></svg>
+      Volver al inicio
+    </a>
+    <a href="/#contacto" class="nav-cta-nav">Iniciar proyecto →</a>
+    <button class="nav-hamburger" onclick="document.querySelector('.nav-mobile').classList.toggle('open')" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/">← Volver al inicio</a>
+  <a href="/#contacto" class="nav-cta-nav">Iniciar proyecto →</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-line"></div>
+      <div class="badge-text">Lo que hay de nuevo</div>
+    </div>
+    <h1>Novedades de<br><em>GESAC</em></h1>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Producto</span>
+        <span class="meta-value">GESAC Condominios y Campus</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Responsable</span>
+        <span class="meta-value">Innovación & Tecnología — SoftHeron</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout" style="grid-template-columns: 1fr;">
+  <main class="content" style="max-width: 860px; margin: 0 auto;">
+    {% for n in novedades %}
+    <section class="policy-section" id="{{ n.id }}">
+      <div class="section-num">{{ n.fecha }} — {{ n.etiqueta }}</div>
+      <h2>{{ n.titulo }}</h2>
+      <p>{{ n.resumen }}</p>
+      {% if n.url %}<p><a href="{{ n.url }}" style="color:#c8ff00;">Conocer más &rarr;</a></p>{% endif %}
+    </section>
+    {% endfor %}
+    <div class="highlight">
+      <p>¿Quieres ver estas funciones en tu operación? <a href="/gestor_administrativo" style="color:#c8ff00;">Prueba GESAC gratis por 30 días</a> o <a href="https://wa.me/525548822343" style="color:#c8ff00;" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
+    </div>
+  </main>
+</div>
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/525548822343" target="_blank" rel="noopener" style="
+  position: fixed; bottom: 32px; right: 32px; z-index: 999;
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  background: #25d366;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background 0.2s, transform 0.2s;
+" onmouseover="this.style.background='#1ebe5d';this.style.transform='translateY(-3px)'"
+   onmouseout="this.style.background='#25d366';this.style.transform='translateY(0)'">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.103 1.508 5.83L.057 23.25a.75.75 0 00.92.921l5.4-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.725 9.725 0 01-4.964-1.362l-.355-.212-3.685.975.985-3.6-.232-.372A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+  </svg>
+</a>
+
+<footer>
+  <span class="footer-copy">© 2025 Innovación & Tecnología — SoftHeron. JMEB Todos los derechos reservados.</span>
+  <span class="footer-copy">GESAC — Novedades</span>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.policy-section');
+  const links = document.querySelectorAll('.sidebar-nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = entry.target.getAttribute('id');
+        const active = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

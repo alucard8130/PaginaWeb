@@ -1,7 +1,10 @@
 
 import os
+import re
+import time
 from datetime import datetime
 from functools import wraps
+from urllib.parse import quote
 
 from dotenv import load_dotenv
 from flask import (
@@ -14,9 +17,11 @@ from flask import (
     session,
     url_for,
 )
-from flask_mail import Mail
+from flask_mail import Mail, Message
 from psycopg import connect
 from psycopg.rows import dict_row
+
+from novedades import NOVEDADES
 
 load_dotenv()
 
@@ -77,6 +82,86 @@ def admin_logout():
 @app.route("/")
 def tec():
     return render_template("index.html")
+
+
+# ---------------------------------------------------------------- novedades
+@app.context_processor
+def inyectar_novedades():
+    """Disponibles en todas las plantillas: la última novedad (para la barra de avisos)."""
+    return {"ultima_novedad": NOVEDADES[0] if NOVEDADES else None}
+
+
+@app.route("/novedades")
+def novedades():
+    return render_template("novedades.html", novedades=NOVEDADES)
+
+
+# ---------------------------------------------------------------- contacto
+CONTACTO_DESTINO = os.getenv("CONTACT_TO", "adminsoftheron@gesacadmin.com")
+WHATSAPP_NUMERO = "525548822343"
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_envios_por_ip = {}   # ip -> [timestamps]; en memoria, suficiente para frenar spam básico
+LIMITE_ENVIOS = 5     # por IP y por hora
+
+
+def _limpia(valor, maximo):
+    """Texto de una línea sin saltos (evita inyección en encabezados del correo)."""
+    return re.sub(r"[\r\n\t]+", " ", str(valor or "")).strip()[:maximo]
+
+
+def _excede_limite(ip):
+    ahora = time.time()
+    recientes = [t for t in _envios_por_ip.get(ip, []) if ahora - t < 3600]
+    if len(recientes) >= LIMITE_ENVIOS:
+        _envios_por_ip[ip] = recientes
+        return True
+    recientes.append(ahora)
+    _envios_por_ip[ip] = recientes
+    return False
+
+
+@app.route("/contacto", methods=["POST"])
+def contacto():
+    datos = request.get_json(silent=True) or request.form
+    # Campo trampa: los bots lo llenan, las personas no lo ven. Se responde "ok" sin enviar nada.
+    if datos.get("sitio_web"):
+        return jsonify(ok=True)
+
+    nombre = _limpia(datos.get("nombre"), 120)
+    correo = _limpia(datos.get("correo"), 150)
+    telefono = _limpia(datos.get("telefono"), 30)
+    mensaje = str(datos.get("mensaje") or "").strip()[:3000]
+
+    if not nombre or not mensaje or not _EMAIL_RE.match(correo):
+        return jsonify(ok=False, error="Escribe tu nombre, un correo válido y tu mensaje."), 400
+
+    ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "") or "").split(",")[0].strip()
+    if _excede_limite(ip):
+        return jsonify(ok=False, error="Has enviado varios mensajes seguidos. Intenta más tarde o escríbenos por WhatsApp."), 429
+
+    texto_wa = f"Hola, soy {nombre}. Te escribí desde la página: {mensaje[:300]}"
+    wa_url = f"https://wa.me/{WHATSAPP_NUMERO}?text={quote(texto_wa)}"
+
+    cuerpo = f"Nuevo mensaje desde la página de SoftHeron\n\nNombre: {nombre}\nCorreo: {correo}\nTeléfono/WhatsApp: {telefono or '(no indicado)'}\n\nMensaje:\n{mensaje}\n"
+    solo_digitos = re.sub(r"\D", "", telefono)
+    if len(solo_digitos) >= 10:
+        numero = solo_digitos if len(solo_digitos) > 10 else "52" + solo_digitos
+        cuerpo += f"\nResponder por WhatsApp: https://wa.me/{numero}\n"
+
+    enviado = False
+    try:
+        msg = Message(subject=f"[Página SoftHeron] Mensaje de {nombre}", recipients=[CONTACTO_DESTINO], reply_to=correo, body=cuerpo)
+        mail.send(msg)
+        enviado = True
+    except Exception:  # noqa: BLE001
+        app.logger.exception("No se pudo enviar el correo de contacto")
+
+    # Siempre queda en el log de la aplicación, para no perder el prospecto si falla el correo.
+    app.logger.info("CONTACTO web: %s | %s | %s | %s", nombre, correo, telefono, mensaje[:200].replace("\n", " "))
+
+    if not enviado:
+        return jsonify(ok=False, error="No pudimos enviar tu mensaje por correo. Escríbenos por WhatsApp, por favor.", wa_url=wa_url), 502
+    return jsonify(ok=True, wa_url=wa_url)
 
 
 

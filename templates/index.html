@@ -326,6 +326,7 @@
 </nav>
 
 <div class="nav-mobile">
+  <a href="/novedades" class="nav-link">Novedades</a>
   <a href="/gestor_administrativo" class="nav-link">ERP GESAC Condominios</a>
   <a href="/gesac_campus" class="nav-link">ERP GESAC Campus</a>
   <a href="/gesac_leasing" class="nav-link">ERP GESAC Leasing</a>
@@ -681,21 +682,65 @@
       </div>
     </div>
   </div>
-  <form class="contact-form" onsubmit="return false;">
+  <form class="contact-form" id="form-contacto" novalidate>
     <div class="form-group">
-      <label class="form-label">Nombre completo</label>
-      <input class="form-input" type="text" placeholder="Tu nombre" />
+      <label class="form-label" for="c-nombre">Nombre completo</label>
+      <input class="form-input" id="c-nombre" name="nombre" type="text" placeholder="Tu nombre" maxlength="120" required />
     </div>
     <div class="form-group">
-      <label class="form-label">Correo electrónico</label>
-      <input class="form-input" type="email" placeholder="correo@empresa.com" />
+      <label class="form-label" for="c-correo">Correo electrónico</label>
+      <input class="form-input" id="c-correo" name="correo" type="email" placeholder="correo@empresa.com" maxlength="150" required />
     </div>
     <div class="form-group">
-      <label class="form-label">Describe tu proyecto</label>
-      <textarea class="form-textarea" placeholder="¿Qué sistema necesitas? ¿Cuál es el problema que quieres resolver?"></textarea>
+      <label class="form-label" for="c-tel">WhatsApp o teléfono (opcional)</label>
+      <input class="form-input" id="c-tel" name="telefono" type="tel" placeholder="55 1234 5678" maxlength="30" />
     </div>
-    <button class="form-btn" type="submit">Enviar mensaje →</button>
+    <div class="form-group">
+      <label class="form-label" for="c-msg">Describe tu proyecto</label>
+      <textarea class="form-textarea" id="c-msg" name="mensaje" placeholder="¿Qué sistema necesitas? ¿Cuál es el problema que quieres resolver?" maxlength="3000" required></textarea>
+    </div>
+    <div style="position:absolute;left:-9999px;" aria-hidden="true">
+      <label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <button class="form-btn" type="submit" id="c-btn">Enviar mensaje →</button>
+    <div id="c-estado" role="status" aria-live="polite" style="font-size:13px;line-height:1.6;"></div>
   </form>
+  <script>
+  (function () {
+    var f = document.getElementById('form-contacto');
+    if (!f) return;
+    var estado = document.getElementById('c-estado'), btn = document.getElementById('c-btn');
+    function mostrar(html, ok) {
+      estado.style.color = ok ? '#c8ff00' : '#ff7a7a';
+      estado.innerHTML = html;
+    }
+    function enlaceWa(url) {
+      return ' <a href="' + url + '" target="_blank" rel="noopener" style="color:#25d366;text-decoration:underline;">Continuar por WhatsApp</a>';
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = {};
+      new FormData(f).forEach(function (v, k) { d[k] = v; });
+      if (!d.nombre.trim() || !d.mensaje.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo.trim())) {
+        mostrar('Escribe tu nombre, un correo válido y tu mensaje.', false);
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Enviando…'; estado.textContent = '';
+      fetch('/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { r: r, j: j }; }); })
+        .then(function (x) {
+          if (x.j.ok) {
+            f.reset();
+            mostrar('¡Gracias! Recibimos tu mensaje y te respondemos en menos de 24 horas.' + (x.j.wa_url ? ' ¿Tienes prisa?' + enlaceWa(x.j.wa_url) : ''), true);
+          } else {
+            mostrar((x.j.error || 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.') + (x.j.wa_url ? enlaceWa(x.j.wa_url) : ''), false);
+          }
+        })
+        .catch(function () { mostrar('No se pudo enviar. Revisa tu conexión o escríbenos por WhatsApp.' + enlaceWa('https://wa.me/525548822343'), false); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Enviar mensaje →'; });
+    });
+  })();
+  </script>
 </section>
 
 <!-- WhatsApp flotante -->
@@ -1139,8 +1184,10 @@
     
 <footer>
   <div class="footer-copy">© 2025 Innovación &amp; Tecnología — SoftHeron. JMEB Todos los derechos reservados.</div>
+  <a href="/novedades" class="footer-privacy">Novedades →</a>
   <a href="/politica_privacidad_gesac_condominos" class="footer-privacy">Política de Privacidad GESAC →</a>
 </footer>
 
+{% include '_novedades_banner.html' %}
 </body>
 </html>
