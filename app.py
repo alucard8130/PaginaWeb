@@ -22,6 +22,7 @@ from psycopg import connect
 from psycopg.rows import dict_row
 
 from novedades import NOVEDADES
+from seo import IMAGEN_MARCA, PAGINAS, SITEMAP, SITE_URL
 
 load_dotenv()
 
@@ -89,6 +90,36 @@ def tec():
 def inyectar_novedades():
     """Disponibles en todas las plantillas: la última novedad (para la barra de avisos)."""
     return {"ultima_novedad": NOVEDADES[0] if NOVEDADES else None}
+
+
+@app.context_processor
+def inyectar_seo():
+    """Metadatos SEO de la página actual y el ID opcional de Google Analytics 4 (variable GA_MEASUREMENT_ID)."""
+    meta = PAGINAS.get(request.path)
+    seo = None
+    if meta:
+        seo = {
+            "descripcion": meta["descripcion"],
+            "url": SITE_URL + ("" if request.path == "/" else request.path),
+            "imagen": SITE_URL + meta.get("imagen", IMAGEN_MARCA),
+            "titulo": meta["titulo"],
+        }
+    return {"seo": seo, "ga_id": os.getenv("GA_MEASUREMENT_ID", "").strip() or None}
+
+
+@app.route("/robots.txt")
+def robots():
+    cuerpo = f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /contacto\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    return app.response_class(cuerpo, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    filas = "".join(
+        f"  <url><loc>{SITE_URL}{'' if ruta == '/' else ruta}</loc></url>\n" for ruta in SITEMAP
+    )
+    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{filas}</urlset>\n'
+    return app.response_class(xml, mimetype="application/xml")
 
 
 @app.route("/novedades")

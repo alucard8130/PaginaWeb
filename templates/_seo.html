@@ -1,0 +1,35 @@
+{% if seo %}
+<!-- SEO y vista previa al compartir -->
+<meta name="description" content="{{ seo.descripcion }}" />
+<link rel="canonical" href="{{ seo.url }}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SoftHeron" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content="{{ seo.titulo }}" />
+<meta property="og:description" content="{{ seo.descripcion }}" />
+<meta property="og:url" content="{{ seo.url }}" />
+<meta property="og:image" content="{{ seo.imagen }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ seo.titulo }}" />
+<meta name="twitter:description" content="{{ seo.descripcion }}" />
+<meta name="twitter:image" content="{{ seo.imagen }}" />
+{% endif %}
+<!-- Google tag (Google Ads){% if ga_id %} + Google Analytics 4{% endif %} -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17722019186"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17722019186');
+  {% if ga_id %}gtag('config', {{ ga_id|tojson }});{% endif %}
+  // Mide los clics que más importan: WhatsApp, prueba gratis y descarga de materiales
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = null;
+    if (h.indexOf('wa.me') !== -1) ev = 'click_whatsapp';
+    else if (h.indexOf('/registro') !== -1) ev = 'click_prueba_gratis';
+    else if (/\.(pdf|ppsx|pptx|zip|exe)(\?|$)/i.test(h)) ev = 'descarga_material';
+    if (ev) gtag('event', ev, { enlace: h.slice(0, 120), pagina: location.pathname });
+  }, true);
+</script>
