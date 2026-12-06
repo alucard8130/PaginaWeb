@@ -402,11 +402,14 @@
           <li>Registros de asistencia: hora de entrada, salida y comida, retardos, faltas e incidencias (permisos, vacaciones, incapacidades)</li>
           <li><strong>Ubicación geográfica (GPS):</strong> al marcar asistencia desde el checador digital, el dispositivo comparte su ubicación para verificar que el registro se hizo dentro de la zona de trabajo configurada por la empresa. Mientras el checador permanece abierto en el dispositivo, se actualiza la última ubicación conocida para que la empresa vea si el empleado está dentro de la zona; solo se guarda la ubicación más reciente, no un historial de recorridos. No se obtiene ubicación con el checador cerrado.</li>
           <li>Solicitudes de vacaciones, permisos y préstamos hechas por el empleado desde su portal personal, con su estatus y resolución</li>
+          <li><strong>PIN personal para el kiosco de asistencia:</strong> cuando la empresa instala una tablet o equipo compartido en la entrada, el empleado marca con un PIN de 6 dígitos. El PIN no se guarda en claro: solo se conserva una huella cifrada irreversible que permite reconocerlo, y el empleado puede pedir a su empresa que lo cambie en cualquier momento. El kiosco se bloquea unos minutos tras varios intentos fallidos.</li>
+          <li><strong>Verificación con huella o rostro del propio celular (opcional):</strong> si la empresa la activa, el empleado puede confirmar su identidad al marcar con la huella o el reconocimiento facial que ya tiene configurados en su celular. La huella o el rostro <strong>nunca salen del celular ni llegan a SoftHeron</strong>: el sistema solo guarda una llave criptográfica pública, que no permite reconstruir ni identificar la huella o el rostro. El empleado puede pedir a su empresa que reinicie este registro.</li>
+          <li><strong>Fotografía al marcar en el kiosco (opcional):</strong> solo si la empresa lo activa en un kiosco, se toma una foto del empleado al marcar entrada y salida, como evidencia para el administrador. No se hace reconocimiento facial automático ni se comparan rostros. Las fotos solo las ve el administrador de la empresa y se <strong>eliminan automáticamente a los 30 días</strong>; el administrador también puede borrarlas antes. Cuando el kiosco toma fotos, así lo indica en su pantalla.</li>
         </ul>
       </div>
 
       <div class="highlight">
-        <p>Respecto a los datos de empleados, la <strong>empresa empleadora</strong> es la responsable de su tratamiento y debe informar a su personal; <strong>SoftHeron</strong> actúa como proveedor del servicio (encargado) y los procesa únicamente por instrucciones de la empresa para operar la plataforma. El permiso de ubicación lo otorga el empleado en su navegador y puede retirarlo en cualquier momento; sin él, la asistencia se registra sin validar la zona.</p>
+        <p>Respecto a los datos de empleados, la <strong>empresa empleadora</strong> es la responsable de su tratamiento y debe informar a su personal; <strong>SoftHeron</strong> actúa como proveedor del servicio (encargado) y los procesa únicamente por instrucciones de la empresa para operar la plataforma. El permiso de ubicación lo otorga el empleado en su navegador y puede retirarlo en cualquier momento; sin él, la asistencia se registra sin validar la zona. El uso del kiosco con PIN, de la verificación con huella o rostro y de la fotografía al marcar es decisión de la empresa empleadora, a quien corresponde informar a su personal y, cuando proceda, obtener su consentimiento.</p>
       </div>
     </section>
 
@@ -421,7 +424,7 @@
         <li>Enviar notificaciones sobre estados de cuenta, adeudos, comunicados del condominio y avisos de mantenimiento</li>
         <li>Generar reportes financieros y administrativos para la mesa directiva del condominio</li>
         <li>Atender solicitudes de soporte técnico o mantenimiento</li>
-        <li>Registrar la asistencia de los empleados, validar su ubicación al marcar, calcular retardos, faltas, jornada y saldo de vacaciones, y tramitar sus solicitudes de vacaciones, permisos y préstamos para la empresa empleadora</li>
+        <li>Registrar la asistencia de los empleados, validar su ubicación al marcar, verificar su identidad al marcar (PIN, huella o rostro del celular, o fotografía en el kiosco), calcular retardos, faltas, jornada y saldo de vacaciones, y tramitar sus solicitudes de vacaciones, permisos y préstamos para la empresa empleadora</li>
         <li>Mejorar la funcionalidad y experiencia de uso de la aplicación</li>
         <li>Cumplir obligaciones legales aplicables</li>
       </ul>
@@ -441,7 +444,7 @@
         <li>Monitoreo continuo de accesos no autorizados</li>
       </ul>
       <div class="highlight">
-        <p>Los datos se conservan durante el tiempo que el usuario mantenga una cuenta activa en la plataforma. Al solicitar la eliminación de cuenta, los datos personales serán borrados en un plazo máximo de <strong>30 días hábiles</strong>, salvo obligación legal de conservarlos.</p>
+        <p>Los datos se conservan durante el tiempo que el usuario mantenga una cuenta activa en la plataforma. Al solicitar la eliminación de cuenta, los datos personales serán borrados en un plazo máximo de <strong>30 días hábiles</strong>, salvo obligación legal de conservarlos. Las fotografías tomadas en el kiosco de asistencia se eliminan automáticamente a los <strong>30 días</strong>.</p>
       </div>
     </section>
 
@@ -452,7 +455,7 @@
       <p>GESAC Condominios <strong>no vende, alquila ni comparte</strong> información personal de los usuarios con terceros con fines comerciales. La información puede compartirse únicamente en los siguientes casos limitados:</p>
       <ul>
         <li><strong>Administrador del condominio:</strong> El administrador autorizado del condominio tiene acceso a los datos de los residentes de su desarrollo, estrictamente para fines de gestión administrativa.</li>
-        <li><strong>Empresa empleadora y su contador:</strong> Los datos de asistencia, ubicación al marcar, incidencias y solicitudes de un empleado son visibles para los usuarios autorizados de su empresa y para el contador que ésta designe, únicamente para fines de administración de personal y nómina. No se muestran a otras empresas.</li>
+        <li><strong>Empresa empleadora y su contador:</strong> Los datos de asistencia, ubicación al marcar, fotografías del kiosco, incidencias y solicitudes de un empleado son visibles para los usuarios autorizados de su empresa y para el contador que ésta designe, únicamente para fines de administración de personal y nómina. No se muestran a otras empresas.</li>
         <li><strong>Proveedores de servicio técnico:</strong> Empresas contratadas para el mantenimiento de la infraestructura tecnológica, bajo acuerdos de confidencialidad.</li>
         <li><strong>Obligaciones legales:</strong> Cuando sea requerido por autoridad competente mediante orden judicial o administrativa conforme a la legislación mexicana vigente.</li>
       </ul>
