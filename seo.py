@@ -41,16 +41,6 @@ PAGINAS = {
         "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Video guiado de menos de 2 minutos.",
         "imagen": IMAGEN_MARCA,
     },
-    "/ayuda/campus": {
-        "titulo": "Ayuda GESAC Campus — Guías para tu escuela",
-        "descripcion": "Guías de GESAC Campus, el ERP para escuelas: manual de usuario paso a paso.",
-        "imagen": IMAGEN_MARCA,
-    },
-    "/ayuda/campus/manual": {
-        "titulo": "Manual de usuario GESAC Campus — Guía paso a paso para tu escuela",
-        "descripcion": "Guía paso a paso de GESAC Campus: dashboard, alumnos y cartera vencida, importación de ingresos, admisiones, gastos, tesorería, presupuestos, estado de resultados y nómina.",
-        "imagen": IMAGEN_MARCA,
-    },
     "/mantpro_app": {
         "titulo": "MantPro — Gestión de mantenimiento",
         "descripcion": "MantPro: gestión de mantenimiento con reportes, presupuestos, almacén y análisis de rentabilidad. Bilingüe español e inglés.",
@@ -80,4 +70,23 @@ PAGINAS = {
 
 # Páginas que se listan en sitemap.xml (en orden de importancia)
 SITEMAP = ["/", "/gestor_administrativo", "/novedades", "/gesac_campus", "/gesac_leasing", "/gymfacil",
-           "/ayuda", "/ayuda/checa", "/ayuda/campus", "/ayuda/campus/manual", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
+           "/ayuda", "/ayuda/checa", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
+
+
+# Centro de ayuda: cada producto y cada guía publicada en guias.py entra sola a PAGINAS y al sitemap
+from guias import PRODUCTOS  # noqa: E402
+
+for _clave, _p in PRODUCTOS.items():
+    PAGINAS[f"/ayuda/{_clave}"] = {
+        "titulo": f"Ayuda {_p['nombre']} — Guías y manuales",
+        "descripcion": f"Guías y manuales de {_p['nombre']}. {_p['descripcion']}",
+        "imagen": IMAGEN_MARCA,
+    }
+    SITEMAP.append(f"/ayuda/{_clave}")
+    for _g in _p["guias"]:
+        PAGINAS[f"/ayuda/{_clave}/{_g['slug']}"] = {
+            "titulo": _g["titulo_seo"],
+            "descripcion": _g["descripcion"],
+            "imagen": IMAGEN_MARCA,
+        }
+        SITEMAP.append(f"/ayuda/{_clave}/{_g['slug']}")

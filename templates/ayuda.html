@@ -59,12 +59,13 @@
       <p>Reloj checador digital. Video guiado para empleados: marcar desde el celular, con huella o Face ID, en el kiosco con PIN y pedir vacaciones.</p>
       <span class="ir">Ver capacitación →</span>
     </a>
-    <div class="prod pronto"><span class="tag">Muy pronto</span><h2>GESAC Condominios</h2><p>Cobranza, facturación y pagos en línea.</p></div>
-    <a class="prod" href="/ayuda/campus">
-      <span class="tag">Disponible</span><h2>GESAC Campus</h2>
-      <p>ERP para escuelas. Manual de usuario paso a paso: alumnos, cobros, gastos, presupuestos y nómina.</p>
+    {% for clave, pr in productos.items() %}
+    <a class="prod" href="/ayuda/{{ clave }}">
+      <span class="tag">Disponible</span><h2>{{ pr.nombre }}</h2>
+      <p>{{ pr.descripcion }} {{ pr.guias|length }} {{ 'guía' if pr.guias|length == 1 else 'guías' }}.</p>
       <span class="ir">Ver guías →</span>
     </a>
+    {% endfor %}
     <div class="prod pronto"><span class="tag">Muy pronto</span><h2>GESAC Leasing</h2><p>Contratos de arrendamiento, calendario de rentas e incrementos.</p></div>
   </div>
 

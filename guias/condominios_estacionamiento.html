@@ -1,0 +1,107 @@
+<h2 id="qué-es-este-módulo">1. ¿Qué es este módulo?</h2>
+<p>Te permite registrar y facturar los ingresos del estacionamiento de tu plaza, bajo dos modalidades distintas de operación.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Las dos modalidades</strong></p>
+<p>Plaza propia: tú controlas el estacionamiento directamente. Se cobra por TIEMPO (entrada y salida), con boletos que se importan desde el sistema del estacionamiento. El ingreso es el 100% de lo cobrado.</p>
+<p>Operador externo: le das el estacionamiento en operación a un tercero, quien te paga una renta fija mensual establecida en contrato. El ingreso para tu plaza ES esa renta completa — nunca conoces (ni necesitas conocer) cuánto cobra el operador a los usuarios.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-corte-la-unidad-básica-de-captura">2. El “Corte” — la unidad básica de captura</h2>
+<p>Un corte representa un periodo (semanal, quincenal, o mensual) de operación del estacionamiento. Cada corte, al cerrarse, genera una factura de Otros Ingresos por el monto que le corresponde a la plaza.</p>
+<h3 id="registrar-un-corte-nuevo">2.1 Registrar un corte nuevo</h3>
+<ol type="1">
+<li><p>Ve a Estacionamiento → Ingresos por Estacionamiento.</p></li>
+<li><p>Da clic en “Nuevo corte”.</p></li>
+<li><p>Elige el tipo de periodo (semanal, quincenal, mensual) y las fechas de inicio y fin.</p></li>
+<li><p>Si es plaza propia: captura el total en efectivo, total en tarjeta/SPEI, y número de boletos — o mejor aún, impórtalos automáticamente desde un CSV (ver sección 3).</p></li>
+<li><p>Si es operador externo: marca la casilla “¿Tiene operador externo?”, captura su nombre y la renta fija mensual.</p></li>
+<li><p>Guarda el corte.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Importante — el depósito NO se captura aquí</strong></p>
+<p>El corte solo registra los TOTALES del periodo. La fecha y cuenta bancaria del depósito real se registran después, desde la Lista de Facturas de Otros Ingresos, cuando efectivamente se deposite el dinero — nunca antes.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="importar-tickets-desde-csv-solo-plaza-propia">3. Importar tickets desde CSV (solo plaza propia)</h2>
+<p>En vez de capturar los totales a mano, puedes importar directamente el archivo que exporta el sistema del estacionamiento.</p>
+<h3 id="formato-del-archivo">3.1 Formato del archivo</h3>
+<p>El CSV debe tener estas columnas en la primera fila:</p>
+<p>numero_ticket, fecha, hora_entrada, hora_salida, minutos, monto, forma_pago</p>
+<p>Ejemplo de una fila:</p>
+<p>001,2026-07-01,08:30,09:15,45,35.00,efectivo</p>
+<ul>
+<li><p>fecha: formato AAAA-MM-DD</p></li>
+<li><p>hora_entrada / hora_salida: formato HH:MM</p></li>
+<li><p>forma_pago: “efectivo” o “tarjeta”</p></li>
+</ul>
+<h3 id="cómo-importar">3.2 Cómo importar</h3>
+<ol start="7" type="1">
+<li><p>Dentro del detalle de un corte, da clic en “Importar tickets CSV”.</p></li>
+<li><p>Selecciona el archivo y da clic en “Importar”.</p></li>
+<li><p>El sistema crea los tickets y recalcula automáticamente los totales del corte (efectivo, tarjeta, número de boletos).</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Seguro contra duplicados</strong></p>
+<p>Si importas el mismo archivo dos veces (por ejemplo, porque el primero llegó incompleto), el sistema detecta los tickets que ya existen por su número y los omite — nunca duplica un ticket ni infla el total del corte.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="generar-la-factura-del-corte">4. Generar la factura del corte</h2>
+<ol start="10" type="1">
+<li><p>Desde la lista de cortes, da clic en el ícono de factura (solo disponible si el corte aún no tiene una).</p></li>
+<li><p>Selecciona el cliente al que se le factura.</p></li>
+<li><p>Confirma o ajusta la fecha de vencimiento.</p></li>
+<li><p>Da clic en “Generar factura”.</p></li>
+</ol>
+<p>El monto de la factura es siempre el ingreso neto de la plaza — la renta completa si hay operador externo, o el 100% de lo cobrado si es plaza propia.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>La factura siempre nace “pendiente”</strong> |</p>
+<p>Una vez generada, la factura queda pendiente de cobro. El cobro (con su cuenta bancaria y fecha real de depósito) se registra desde la Lista de Facturas de Otros Ingresos, exactamente igual que cualquier otro ingreso del sistema — no hay un flujo especial dentro de Estacionamiento para esto.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="una-vez-generada-la-factura-el-corte-queda-protegido">5. Una vez generada la factura, el corte queda protegido</h2>
+<p>Para mantener la contabilidad siempre correcta, un corte que ya tiene una factura generada:</p>
+<ul>
+<li><p>Ya NO se puede editar (los montos capturados ya están reflejados en una factura real).</p></li>
+<li><p>Ya NO se puede eliminar.</p></li>
+</ul>
+<p>Si necesitas corregir algo después de generar la factura, contacta al administrador del sistema — normalmente se corrige ajustando la factura directamente desde el módulo de Otros Ingresos.</p>
+<h2 id="cómo-identificar-el-estado-de-cada-corte">6. Cómo identificar el estado de cada corte</h2>
+<p>En la lista de cortes, la columna de Acciones te muestra el estado real:</p>
+<ul>
+<li><p>Botones de editar/eliminar/generar factura — el corte todavía no tiene factura.</p></li>
+<li><p>Badge amarillo “(pendiente)” — la factura ya se generó, pero todavía no se ha registrado su cobro/depósito. Da clic para ir directo a registrarlo.</p></li>
+<li><p>Badge verde con el folio — la factura ya fue cobrada, el ciclo está completo.</p></li>
+</ul>
+<h2 id="preguntas-frecuentes">7. Preguntas frecuentes</h2>
+<p><strong>¿Por qué no veo “total bruto” cuando hay operador externo?</strong></p>
+<p>Porque nunca lo conoces realmente — el operador no te informa cuánto cobra a los usuarios. Solo existe la renta fija que él te paga, que es exactamente el ingreso real de tu plaza.</p>
+<p><strong>¿Puedo tener cortes de plaza propia y de operador externo mezclados?</strong></p>
+<p>Sí, cada corte es independiente — puedes tener, por ejemplo, meses donde operabas tú directamente y meses donde tenías un operador externo, todo dentro del mismo historial.</p>
+<p><strong>¿Qué pasa si importo un CSV con un formato de fecha distinto al esperado?</strong></p>
+<p>El sistema intenta reconocer varios formatos comunes automáticamente. Si ninguno coincide, te indica exactamente en qué fila y con qué texto tuvo el problema, para que lo corrijas en el archivo original.</p>
+<p><strong>¿Puedo registrar el depósito del corte antes de generar su factura?</strong></p>
+<p>No aplica — el depósito se registra sobre la FACTURA (una vez generada), no sobre el corte directamente. Genera primero la factura, y después registra su cobro desde Otros Ingresos.</p>

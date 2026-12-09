@@ -232,7 +232,7 @@ def gesac_campus():
 
 @app.route('/ayuda')
 def ayuda():
-    return render_template('ayuda.html')
+    return render_template('ayuda.html', productos=PRODUCTOS)
 
 @app.route('/ayuda/checa')
 def ayuda_checa():

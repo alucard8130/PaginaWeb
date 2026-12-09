@@ -1,0 +1,356 @@
+<h2 id="qué-es-el-módulo-de-cobranza">1. ¿Qué es el módulo de Cobranza?</h2>
+<p>Es el sistema con el que le das seguimiento organizado a los clientes que dejaron de pagar sus cuotas. Antes de este módulo, la cobranza dependía de la memoria de quien la llevaba — se perdía el rastro de a quién ya se le había llamado, qué prometió, y cuándo tocaba el siguiente contacto.</p>
+<p>Con Cobranza, cada cliente con deuda vencida tiene su propio expediente — una carpeta digital donde queda TODO: las llamadas, los mensajes, las promesas de pago, los acuerdos, y el avance del caso a través de un proceso claro de 7 etapas.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Lo más importante que debes saber</strong></p>
+<p>Cada expediente se abre y se cierra SOLO — tú no tienes que crear nada a mano, GESAC detecta la deuda vencida automáticamente. |</p>
+<p>El saldo que ves siempre es en tiempo real — se calcula contra las facturas actuales, nunca es un número guardado que se pueda quedar viejo. |</p>
+<p>Todo lo que registres queda para siempre en la bitácora del expediente, aunque el caso se cierre.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-caso-ilustrativo-restaurante-la-buena-mesa">2. El caso ilustrativo: Restaurante La Buena Mesa</h2>
+<p>Para que todo el manual se entienda en la práctica y no solo en teoría, vamos a seguir un caso ficticio de principio a fin: el Local 24 de tu plaza, rentado por “Restaurante La Buena Mesa, S.A. de C.V.”, que dejó de pagar su cuota de mantenimiento.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 64%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dato</strong></td>
+<td style="text-align: left;"><strong>Valor</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cliente</td>
+<td style="text-align: left;">Restaurante La Buena Mesa, S.A. de C.V.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Local</td>
+<td style="text-align: left;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cuota mensual</td>
+<td style="text-align: left;">$3,500.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Meses sin pagar</td>
+<td style="text-align: left;">2 (agosto y septiembre)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Saldo vencido total</td>
+<td style="text-align: left;">$7,000.00</td>
+</tr>
+</tbody>
+</table>
+<p>Vamos a ver cómo este caso avanza automáticamente, y qué haces tú en cada momento, hasta que se resuelve.</p>
+<h2 id="cómo-se-abren-los-expedientes">3. Cómo se abren los expedientes</h2>
+<p>No necesitas crear nada manualmente. Todos los días (o cada vez que entras al Dashboard de Cobranza), GESAC revisa qué clientes tienen facturas de cuota vencidas por MÁS de 30 días, con un importe mayor a $0.</p>
+<ul>
+<li><p>Un cliente solo puede tener UN expediente activo a la vez.</p></li>
+<li><p>Si un cliente paga todo y luego vuelve a caer en mora meses después, se le abre un expediente NUEVO.</p></li>
+<li><p>Solo se consideran cuotas — no se abren expedientes por Otros Ingresos (rentas de sanitarios, estacionamiento, etc.).</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Restaurante La Buena Mesa</strong></p>
+<p><em>El 15 de agosto vence la cuota de agosto ($3,500). El 15 de septiembre vence la de septiembre (otros $3,500), sin haberse pagado ninguna de las dos.</em> |</p>
+<p><em>El 14 de octubre (30 días después del primer vencimiento) GESAC detecta automáticamente el atraso y abre el expediente #142, en la etapa “Recordatorio amistoso”, con un saldo de $7,000.00.</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-dashboard-de-cobranza">4. El Dashboard de Cobranza</h2>
+<p>Es tu punto de partida cada día. Ahí ves:</p>
+<ul>
+<li><p>Cartera vencida total y número de expedientes activos.</p></li>
+<li><p>Recordatorios de hoy — los seguimientos que programaste y ya llegó su fecha.</p></li>
+<li><p>El pipeline completo, en tarjetas — cuántos casos y cuánto dinero hay en cada etapa. Das clic en cualquiera para filtrar la tabla.</p></li>
+<li><p>Filtro por empleado asignado y por antigüedad (0-30, 31-60, 61-90, 90+ días).</p></li>
+<li><p>La tabla de expedientes, paginada de 20 en 20, con un color distinto según qué tan viejo es el atraso.</p></li>
+</ul>
+<p>Desde ahí, das clic en cualquier expediente para entrar a trabajarlo.</p>
+<h2 id="las-7-etapas-del-pipeline">5. Las 7 etapas del pipeline</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 70%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Etapa</strong></td>
+<td style="text-align: left;"><strong>Cuándo se usa</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Recordatorio amistoso</td>
+<td style="text-align: left;">Primer contacto — apenas se detecta el vencido.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Llamada de seguimiento</td>
+<td style="text-align: left;">El recordatorio no funcionó, toca contacto directo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carta de intención</td>
+<td style="text-align: left;">Se le avisa formalmente que se procederá si no responde.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carta extrajudicial</td>
+<td style="text-align: left;">Última instancia antes de jurídico — documento formal en PDF.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plan de pago</td>
+<td style="text-align: left;">El cliente aceptó pagar en parcialidades.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Turnado a jurídico</td>
+<td style="text-align: left;">Se agotaron las instancias internas.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cerrado / Resuelto</td>
+<td style="text-align: left;">El caso ya no requiere seguimiento.</td>
+</tr>
+</tbody>
+</table>
+<p>Para mover un expediente de etapa, entra a él y da clic en el “pill” de la etapa correspondiente, en la parte superior. El cambio se registra solo en la bitácora.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Restaurante La Buena Mesa — avanzando por el pipeline</strong> |</p>
+<p><em>17 de octubre: mandas un correo con la plantilla de “Recordatorio amistoso”. No hay respuesta en una semana.</em> |</p>
+<p><em>24 de octubre: mueves el expediente a “Llamada de seguimiento”, llamas al encargado del restaurante, y te dice que tuvieron un mes difícil pero quieren ponerse al corriente.</em> |</p>
+<p><em>24 de octubre: acuerdas con él un Plan de Pago — mueves el expediente a esa etapa (esto pasa automáticamente al crear el plan, como veremos en la sección 9).</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="trabajar-un-expediente-la-bitácora-de-gestiones">6. Trabajar un expediente — la bitácora de gestiones</h2>
+<h3 id="registrar-una-gestión-manual">6.1 Registrar una gestión manual</h3>
+<ol type="1">
+<li><p>Entra al expediente.</p></li>
+<li><p>En “Registrar gestión”, elige el tipo (llamada, WhatsApp, correo, visita, nota) y el resultado (promesa de pago, no contestó, se negó, ya había pagado, etc.).</p></li>
+<li><p>Agrega notas si hace falta.</p></li>
+<li><p>Si quedaste de volver a contactar, captura fecha y descripción de la próxima acción — aparecerá en “Recordatorios de hoy” del dashboard cuando llegue esa fecha.</p></li>
+<li><p>Guarda.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Registrando la llamada del 24 de octubre</strong></p>
+<p><em>Tipo de gestión: Llamada telefónica.</em></p>
+<p><em>Resultado: Promesa de pago.</em></p>
+<p><em>Notas: “Hablé con el encargado, Sr. Martínez. Dice que tuvieron un mes difícil pero pueden pagar en 3 parcialidades. Acordamos hacer el plan.”</em> |</p>
+<p><em>Próxima acción: 24/11/2026 — “Confirmar que llegó la primera parcialidad.”</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="la-bitácora-se-llena-sola-en-algunos-casos">6.2 La bitácora se llena sola en algunos casos</h3>
+<p>Cambiar de etapa, enviar un correo con plantilla, generar una carta extrajudicial, crear un plan de pago, asignar el expediente, o cerrarlo — todo esto agrega una entrada a la bitácora automáticamente, sin que tengas que anotarlo tú. La bitácora completa es tu historia fiel de todo lo que pasó con ese cliente.</p>
+<h2 id="plantillas-y-envío-de-correo">7. Plantillas y envío de correo</h2>
+<p>Hoy, el canal de envío real y funcional es el correo electrónico (WhatsApp/SMS están listos técnicamente, pero pausados hasta evaluar costos).</p>
+<h3 id="crear-una-plantilla">7.1 Crear una plantilla</h3>
+<ol type="1">
+<li><p>Ve a Cobranza → Plantillas de Cobranza → Nueva Plantilla.</p></li>
+<li><p>Elige el canal: Correo electrónico.</p></li>
+<li><p>Dale un nombre interno, ej. “Recordatorio amistoso”.</p></li>
+<li><p>Opcional: elige una etapa sugerida, para saber cuándo usarla.</p></li>
+<li><p>Captura el asunto y el cuerpo, usando los placeholders disponibles.</p></li>
+<li><p>Guarda.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Placeholders disponibles</strong></p>
+<p>{nombre_cliente} — {monto_vencido} — {dias_atraso} — {folios_pendientes} — {nombre_empresa} — {fecha_hoy} |</p>
+<p>GESAC los sustituye automáticamente con los datos reales de cada expediente al momento de enviar.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — La plantilla “Recordatorio amistoso”</strong> |</p>
+<p><em>Asunto: Recordatorio de pago pendiente — {nombre_cliente}</em> |</p>
+<p><em>Cuerpo: “Estimado {nombre_cliente}, le recordamos que tiene un saldo vencido de {monto_vencido}, con {dias_atraso} días de atraso. Le pedimos regularizar su situación a la brevedad. Atentamente, {nombre_empresa}.”</em> |</p>
+<p><em>Al enviarse a Restaurante La Buena Mesa, el correo real dice: “...tiene un saldo vencido de $7,000.00, con 30 días de atraso...”</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="enviar-desde-un-expediente">7.2 Enviar desde un expediente</h3>
+<ol type="1">
+<li><p>Dentro del expediente, en “Plantillas disponibles”, da clic en el botón de enviar junto a la que quieras usar.</p></li>
+<li><p>Confirma en el cuadro de diálogo.</p></li>
+<li><p>El envío queda registrado en la bitácora automáticamente — exitoso o con error, para que siempre sepas qué pasó.</p></li>
+</ol>
+<h2 id="la-carta-extrajudicial">8. La carta extrajudicial</h2>
+<p>Es un documento PDF formal, generado automáticamente, con membrete, fecha, el texto de tu plantilla, y una tabla con las facturas vencidas y el total adeudado.</p>
+<ol type="1">
+<li><p>Crea una plantilla con canal “Carta extrajudicial (PDF)” — el cuerpo es el texto legal/formal que quieras usar.</p></li>
+<li><p>Desde el expediente, da clic en esa plantilla — se descarga el PDF directo, listo para imprimir o mandar.</p></li>
+<li><p>La generación queda registrada en la bitácora.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Si Restaurante La Buena Mesa no hubiera respondido</strong></p>
+<p><em>Supongamos que el Sr. Martínez nunca contestó la llamada. Después de la carta de intención sin respuesta, generarías la carta extrajudicial:</em></p>
+<p><em>El PDF mostraría: “AVISO EXTRAJUDICIAL DE COBRO”, dirigido a Restaurante La Buena Mesa, S.A. de C.V., con la tabla de las 2 facturas vencidas (agosto y septiembre, $3,500 cada una) y el total de $7,000.00 al final.</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-plan-de-pago-paso-a-paso">9. El Plan de Pago — paso a paso</h2>
+<h3 id="crear-el-plan">9.1 Crear el plan</h3>
+<ol type="1">
+<li><p>Desde el expediente, da clic en “+” junto a “Planes de pago”.</p></li>
+<li><p>El monto total se precarga con el saldo vencido actual — puedes ajustarlo si acordaron algo distinto.</p></li>
+<li><p>Captura el número de parcialidades y la fecha de la primera.</p></li>
+<li><p>Opcional: sube un comprobante del acuerdo y agrega notas.</p></li>
+<li><p>Guarda — el expediente se mueve automáticamente a la etapa “Plan de pago”.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — El plan de Restaurante La Buena Mesa</strong></p>
+<p><em>Monto total: $7,000.00</em> |</p>
+<p><em>Parcialidades: 3</em></p>
+<p><em>Primera parcialidad: 24 de noviembre 2026</em></p>
+<p><em>GESAC arma automáticamente: Parcialidad 1/3 el 24/nov ($2,333.33), Parcialidad 2/3 el 24/dic ($2,333.33), Parcialidad 3/3 el 24/ene 2027 ($2,333.34 — el centavo de diferencia se ajusta en la última, para que la suma cuadre exacto).</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="seguimiento-de-las-parcialidades">9.2 Seguimiento de las parcialidades</h3>
+<p>Entra al plan desde el expediente para ver el detalle de cada parcialidad.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Vinculación automática — la magia detrás de esto</strong> |</p>
+<p>Cuando alguien registra un Pago real (desde Facturación, como cualquier pago normal) y el monto coincide EXACTO con la siguiente parcialidad pendiente, GESAC la marca como pagada sola, sin que nadie tenga que hacer nada.</p>
+<p>Si el monto no coincide exactamente, GESAC NO adivina — se queda pendiente para que la marques a mano, con el botón correspondiente en el detalle del plan. |</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Las 3 parcialidades de Restaurante La Buena Mesa</strong></p>
+<p><em>24 de noviembre: llega un pago de exactamente $2,333.33 — GESAC lo vincula solo a la Parcialidad 1/3, la marca como pagada.</em> |</p>
+<p><em>24 de diciembre: llega un pago de $2,000.00 (menos de lo acordado) — como no coincide, la Parcialidad 2/3 se queda pendiente. Tú la revisas y decides si la marcas manual o esperas el resto.</em> |</p>
+<p><em>24 de enero: llega el pago final completo — se marca la última parcialidad, y el plan cambia solo a estatus “Cumplido”.</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="asignar-un-expediente-a-un-empleado">10. Asignar un expediente a un empleado</h2>
+<p>En el header del expediente hay un selector “Asignado a” — elige cualquier empleado activo de tu empresa, y se guarda al instante, sin botón aparte.</p>
+<p>Desde el Dashboard también puedes filtrar la tabla completa por empleado asignado, para que cada quien vea su propia carga de trabajo.</p>
+<h2 id="cerrar-un-expediente">11. Cerrar un expediente</h2>
+<p>Cuando el cliente ya pagó todo o el caso se resolvió de otra forma, cierra el expediente desde el botón en la parte superior.</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Protección contra cierres accidentales</strong></p>
+<p>Si el expediente todavía tiene saldo vencido, GESAC te avisa y pide confirmación explícita antes de cerrarlo — por ejemplo, para los casos que se turnan a un despacho jurídico externo. |</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>📋 EJEMPLO — Cerrando el caso de Restaurante La Buena Mesa</strong></p>
+<p><em>Después de la última parcialidad pagada el 24 de enero, el saldo vencido ya está en $0.00 — cierras el expediente sin ninguna advertencia.</em> |</p>
+<p><em>GESAC guarda que este expediente se recuperó por $7,000.00 — ese dato alimentará el resumen del comité del mes de enero.</em> |</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-resumen-para-el-portal-de-comités">12. El Resumen para el portal de comités</h2>
+<p>Los administradores y comités con el permiso correspondiente pueden ver, desde su propio portal, un resumen ejecutivo — sin botones operativos, solo información:</p>
+<ul>
+<li><p>Cartera vencida total y cuánto se recuperó este mes, comparado contra el mes anterior.</p></li>
+<li><p>Antigüedad de cartera, con barras de color por severidad.</p></li>
+<li><p>Casos por etapa del pipeline.</p></li>
+<li><p>Los 10 casos de mayor riesgo (monto/antigüedad).</p></li>
+</ul>
+<p>El comité NUNCA ve el detalle de cada llamada o mensaje — solo el panorama general, para que puedan supervisar sin necesitar acceso operativo.</p>
+<h2 id="preguntas-frecuentes">13. Preguntas frecuentes</h2>
+<p><strong>¿Puedo abrir un expediente manualmente antes de los 30 días?</strong></p>
+<p>No por ahora — el sistema abre expedientes automáticamente solo después de 30 días de atraso. Si necesitas dar seguimiento antes, puedes hacerlo por fuera de GESAC mientras tanto.</p>
+<p><strong>¿Qué pasa si el cliente paga TODO antes de que se le abra un expediente?</strong></p>
+<p>Nada — simplemente nunca se abre expediente para él, porque GESAC solo actúa sobre deuda que sigue vencida.</p>
+<p><strong>¿Puedo tener dos planes de pago activos para el mismo cliente?</strong></p>
+<p>Sí es posible técnicamente, pero no es lo usual — normalmente conviene cancelar o renegociar el plan anterior antes de crear uno nuevo.</p>
+<p><strong>¿Qué pasa si mando un correo y el cliente no tiene email registrado?</strong></p>
+<p>El envío falla, y queda registrado en la bitácora con el error específico (‘El cliente no tiene un correo registrado’) — revisa y actualiza los datos del cliente.</p>
+<p><strong>¿El comité puede ver los datos de contacto o las notas internas de un caso?</strong></p>
+<p>No — el resumen del portal es intencionalmente de alto nivel, sin ese detalle operativo.</p>
+<h2 id="glosario-rápido">14. Glosario rápido</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Término</strong></td>
+<td style="text-align: left;"><strong>Significado</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expediente</td>
+<td style="text-align: left;">El caso completo de un cliente con deuda vencida.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gestión</td>
+<td style="text-align: left;">Cada acción individual registrada (llamada, correo, nota, etc.).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Etapa</td>
+<td style="text-align: left;">En qué punto del proceso de cobranza va el caso.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plantilla</td>
+<td style="text-align: left;">Mensaje/carta reutilizable, con datos que se autocompletan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parcialidad</td>
+<td style="text-align: left;">Cada pago programado dentro de un Plan de Pago.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Antigüedad</td>
+<td style="text-align: left;">Cuántos días lleva vencida la deuda más vieja del cliente.</td>
+</tr>
+</tbody>
+</table>
