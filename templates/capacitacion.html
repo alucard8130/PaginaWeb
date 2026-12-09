@@ -33,6 +33,11 @@
     .cap:hover { background: rgba(255,255,255,0.04); }
     .cap.activo { border-left-color: var(--accent); background: rgba(200,255,0,0.07); }
     .cap time { font-family: var(--mono); font-size: 11px; color: var(--accent); min-width: 38px; }
+    .saltos { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .saltos a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: 10px 16px; }
+    .saltos a:hover { border-color: var(--accent); color: var(--accent); }
+    h2.sec { font-size: 28px; margin-top: 56px; scroll-margin-top: 84px; }
+    .sub { color: var(--dim); margin: 8px 0 -14px; line-height: 1.6; max-width: 680px; }
     .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 56px; }
     .tarjeta { border: 1px solid var(--border); background: var(--panel); padding: 22px; }
     .tarjeta h3 { font-size: 17px; margin-bottom: 8px; }
@@ -54,10 +59,13 @@
 
 <main>
   <div class="eyebrow"><a href="/ayuda" style="color:inherit;text-decoration:none">Centro de ayuda</a> · GESAC Checa · Capacitación</div>
-  <h1>Aprende a marcar tu asistencia en minutos</h1>
-  <p class="lead">Video guiado para empleados: marcar desde el celular, con huella o Face ID, en el kiosco con PIN y pedir vacaciones desde tu portal. Dura menos de dos minutos y puedes saltar al tema que necesites.</p>
+  <h1>Aprende a usar GESAC Checa en minutos</h1>
+  <p class="lead">Videos guiados con voz y pasos en pantalla. Elige el tuyo y salta al tema que necesites.</p>
+  <p class="saltos"><a href="#empleados">Para empleados · 1:48</a><a href="#administradores">Para administradores · 3:31</a></p>
 
-  <div class="visor">
+  <h2 class="sec" id="empleados">Para empleados</h2>
+  <p class="sub">Marcar desde el celular, con huella o Face ID, en el kiosco con PIN y pedir vacaciones desde tu portal.</p>
+  <div class="visor" data-video="cap-video">
     <div class="player">
       <video id="cap-video" controls playsinline preload="metadata" poster="/static/videos/capacitacion_gesac_checa_poster.jpg">
         <source src="/static/videos/capacitacion_gesac_checa.mp4" type="video/mp4" />
@@ -84,8 +92,35 @@
     <div class="tarjeta"><h3>¿Olvidaste marcar?</h3><p>Avisa a tu jefe el mismo día para que corrija la marca.</p></div>
   </div>
 
+
+  <h2 class="sec" id="administradores">Para administradores</h2>
+  <p class="sub">Configurar turnos, empleados, links, kiosco y huella; y revisar reportes, horas extra, correcciones, vacaciones y solicitudes.</p>
+  <div class="visor" data-video="adm-video">
+    <div class="player">
+      <video id="adm-video" controls playsinline preload="metadata" poster="/static/videos/capacitacion_gesac_checa_admin_poster.jpg">
+        <source src="/static/videos/capacitacion_gesac_checa_admin.mp4" type="video/mp4" />
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+    <div class="capitulos" aria-label="Capítulos del video de administradores">
+      <h2>Capítulos</h2>
+      <button class="cap" data-t="0"><time>0:00</time> Introducción</button>
+      <button class="cap" data-t="8.9"><time>0:09</time> Qué vas a aprender</button>
+      <button class="cap" data-t="20.8"><time>0:21</time> Turnos y descansos</button>
+      <button class="cap" data-t="42.4"><time>0:42</time> Alta de empleados</button>
+      <button class="cap" data-t="61.1"><time>1:01</time> Enviar los links</button>
+      <button class="cap" data-t="75.3"><time>1:15</time> Kiosco con PIN</button>
+      <button class="cap" data-t="95.7"><time>1:36</time> Huella o Face ID</button>
+      <button class="cap" data-t="112.8"><time>1:53</time> Reporte de asistencia</button>
+      <button class="cap" data-t="137.1"><time>2:17</time> Horas y jornada</button>
+      <button class="cap" data-t="160.9"><time>2:41</time> Solicitudes de empleados</button>
+      <button class="cap" data-t="175.3"><time>2:55</time> Vacaciones</button>
+      <button class="cap" data-t="185.3"><time>3:05</time> Rutina de revisión</button>
+    </div>
+  </div>
+
   <div class="aviso">
-    <p>¿Eres administrador o quieres capacitar a tu equipo? Te acompañamos con una sesión práctica para configurar turnos, empleados, kiosco y reportes.</p>
+    <p>¿Quieres que capacitemos a tu equipo en una sesión práctica? Te acompañamos a configurar turnos, empleados, kiosco y reportes.</p>
     <a class="btn" href="https://wa.me/525548822343?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20GESAC%20Checa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   </div>
 </main>
@@ -94,19 +129,21 @@
 
 <script>
 (function () {
-  var v = document.getElementById('cap-video'), caps = [].slice.call(document.querySelectorAll('.cap'));
-  function marcar() {
-    var t = v.currentTime, act = 0;
-    caps.forEach(function (c, i) { if (t >= parseFloat(c.dataset.t) - 0.2) act = i; });
-    caps.forEach(function (c, i) { c.classList.toggle('activo', i === act); });
-  }
-  caps.forEach(function (c) { c.addEventListener('click', function () {
-    v.currentTime = parseFloat(c.dataset.t); v.play();
-    try { if (window.gtag) gtag('event', 'capacitacion_capitulo'); } catch (e) {}
-  }); });
-  v.addEventListener('timeupdate', marcar);
-  v.addEventListener('play', function () { try { if (window.gtag) gtag('event', 'capacitacion_video_play'); } catch (e) {} }, { once: true });
-  marcar();
+  document.querySelectorAll('.visor[data-video]').forEach(function (visor) {
+    var v = document.getElementById(visor.dataset.video), caps = [].slice.call(visor.querySelectorAll('.cap')), id = visor.dataset.video;
+    function marcar() {
+      var t = v.currentTime, act = 0;
+      caps.forEach(function (c, i) { if (t >= parseFloat(c.dataset.t) - 0.2) act = i; });
+      caps.forEach(function (c, i) { c.classList.toggle('activo', i === act); });
+    }
+    caps.forEach(function (c) { c.addEventListener('click', function () {
+      v.currentTime = parseFloat(c.dataset.t); v.play();
+      try { if (window.gtag) gtag('event', 'capacitacion_capitulo', { video: id }); } catch (e) {}
+    }); });
+    v.addEventListener('timeupdate', marcar);
+    v.addEventListener('play', function () { try { if (window.gtag) gtag('event', 'capacitacion_video_play', { video: id }); } catch (e) {} }, { once: true });
+    marcar();
+  });
 })();
 </script>
 </body>

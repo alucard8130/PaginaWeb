@@ -37,8 +37,8 @@ PAGINAS = {
         "imagen": IMAGEN_MARCA,
     },
     "/ayuda/checa": {
-        "titulo": "Capacitación GESAC Checa — Video guiado para empleados",
-        "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Video guiado de menos de 2 minutos.",
+        "titulo": "Capacitación GESAC Checa — Videos guiados para empleados y administradores",
+        "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Y para administradores: configura turnos, kiosco y reportes. Videos guiados con voz.",
         "imagen": IMAGEN_MARCA,
     },
     "/mantpro_app": {
