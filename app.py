@@ -228,9 +228,18 @@ def politica():
 def gesac_campus():
     return render_template('gesac_campus.html')
 
+@app.route('/ayuda')
+def ayuda():
+    return render_template('ayuda.html')
+
+@app.route('/ayuda/checa')
+def ayuda_checa():
+    return render_template('capacitacion.html')
+
 @app.route('/capacitacion')
 def capacitacion():
-    return render_template('capacitacion.html')
+    # dirección anterior: se conserva con redirección permanente
+    return redirect('/ayuda/checa', code=301)
 
 @app.route('/gymfacil')
 def gymfacil():
