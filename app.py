@@ -228,6 +228,10 @@ def politica():
 def gesac_campus():
     return render_template('gesac_campus.html')
 
+@app.route('/capacitacion')
+def capacitacion():
+    return render_template('capacitacion.html')
+
 @app.route('/gymfacil')
 def gymfacil():
     return render_template('gymfacil.html')

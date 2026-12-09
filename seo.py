@@ -31,6 +31,11 @@ PAGINAS = {
         "descripcion": "GymFácil: sistema para administrar gimnasios en México. Socios, membresías, cobros, check-in con QR y página web propia. 10 días gratis.",
         "imagen": IMAGEN_MARCA,
     },
+    "/capacitacion": {
+        "titulo": "Capacitación GESAC Checa — Video guiado para empleados",
+        "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Video guiado de menos de 2 minutos.",
+        "imagen": IMAGEN_MARCA,
+    },
     "/mantpro_app": {
         "titulo": "MantPro — Gestión de mantenimiento",
         "descripcion": "MantPro: gestión de mantenimiento con reportes, presupuestos, almacén y análisis de rentabilidad. Bilingüe español e inglés.",
@@ -60,4 +65,4 @@ PAGINAS = {
 
 # Páginas que se listan en sitemap.xml (en orden de importancia)
 SITEMAP = ["/", "/gestor_administrativo", "/novedades", "/gesac_campus", "/gesac_leasing", "/gymfacil",
-           "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
+           "/capacitacion", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
