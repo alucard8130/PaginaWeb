@@ -41,6 +41,16 @@ PAGINAS = {
         "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Video guiado de menos de 2 minutos.",
         "imagen": IMAGEN_MARCA,
     },
+    "/ayuda/campus": {
+        "titulo": "Ayuda GESAC Campus — Guías para tu escuela",
+        "descripcion": "Guías de GESAC Campus, el ERP para escuelas: manual de usuario paso a paso.",
+        "imagen": IMAGEN_MARCA,
+    },
+    "/ayuda/campus/manual": {
+        "titulo": "Manual de usuario GESAC Campus — Guía paso a paso para tu escuela",
+        "descripcion": "Guía paso a paso de GESAC Campus: dashboard, alumnos y cartera vencida, importación de ingresos, admisiones, gastos, tesorería, presupuestos, estado de resultados y nómina.",
+        "imagen": IMAGEN_MARCA,
+    },
     "/mantpro_app": {
         "titulo": "MantPro — Gestión de mantenimiento",
         "descripcion": "MantPro: gestión de mantenimiento con reportes, presupuestos, almacén y análisis de rentabilidad. Bilingüe español e inglés.",
@@ -70,4 +80,4 @@ PAGINAS = {
 
 # Páginas que se listan en sitemap.xml (en orden de importancia)
 SITEMAP = ["/", "/gestor_administrativo", "/novedades", "/gesac_campus", "/gesac_leasing", "/gymfacil",
-           "/ayuda", "/ayuda/checa", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
+           "/ayuda", "/ayuda/checa", "/ayuda/campus", "/ayuda/campus/manual", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]

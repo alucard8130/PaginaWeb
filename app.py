@@ -9,6 +9,7 @@ from urllib.parse import quote
 from dotenv import load_dotenv
 from flask import (
     Flask,
+    abort,
     jsonify,
     redirect,
     render_template,
@@ -23,6 +24,7 @@ from psycopg.rows import dict_row
 
 from novedades import NOVEDADES
 from seo import IMAGEN_MARCA, PAGINAS, SITEMAP, SITE_URL
+from guias import PRODUCTOS, guia, contenido
 
 load_dotenv()
 
@@ -235,6 +237,21 @@ def ayuda():
 @app.route('/ayuda/checa')
 def ayuda_checa():
     return render_template('capacitacion.html')
+
+@app.route('/ayuda/<producto>')
+def ayuda_producto(producto):
+    p = PRODUCTOS.get(producto)
+    if not p:
+        abort(404)
+    return render_template('ayuda_producto.html', producto=producto, p=p)
+
+@app.route('/ayuda/<producto>/<slug>')
+def ayuda_guia(producto, slug):
+    p, g = guia(producto, slug)
+    if not g:
+        abort(404)
+    html, toc = contenido(g)
+    return render_template('ayuda_guia.html', producto=producto, p=p, g=g, contenido=html, toc=toc)
 
 @app.route('/capacitacion')
 def capacitacion():
