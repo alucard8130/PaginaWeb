@@ -1,0 +1,249 @@
+<h2 id="las-3-pantallas-del-módulo">1. Las 3 pantallas del módulo</h2>
+<p>Todo lo relacionado a arrendamientos se organiza en 3 pantallas, cada una con un propósito claro:</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 47%" />
+<col style="width: 38%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pantalla</strong></td>
+<td style="text-align: left;"><strong>Qué muestra</strong></td>
+<td style="text-align: left;"><strong>Cuándo usarla</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lista de Áreas</td>
+<td style="text-align: left;">El inventario físico: número, cliente, tipo, superficie, y si está disponible u ocupada.</td>
+<td style="text-align: left;">Para ver de un vistazo qué áreas tienes y su estatus general.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Historial de Contratos</td>
+<td style="text-align: left;">Todos los contratos de UNA sola área a lo largo del tiempo.</td>
+<td style="text-align: left;">Para revisar o gestionar el contrato de un área específica.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expediente de Contratos</td>
+<td style="text-align: left;">TODOS los contratos de TODAS las áreas, en una sola tabla con filtros.</td>
+<td style="text-align: left;">Para buscar, filtrar, o dar seguimiento general a todos los contratos.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota:</strong> <em>Los datos del arrendatario (cliente, renta, fechas, giro) viven en el CONTRATO — el área solo guarda sus datos físicos.</em></p>
+</blockquote>
+<h2 id="lista-de-áreas">2. Lista de Áreas</h2>
+<p>Muestra únicamente los datos físicos de cada área: Número, Cliente, Tipo, Superficie, Estado, y Opciones.</p>
+<ul>
+<li><strong>Estado.</strong> Solo tiene 2 valores — Disponible (sin arrendatario) u Ocupado (con un contrato activo, sin importar su estatus exacto).</li>
+</ul>
+<p>Los botones de Opciones, con colores distintos para reconocerlos rápido:</p>
+<ul>
+<li><p>Azul — Historial de Contratos del área (o “Contrato Nuevo” si está disponible).</p></li>
+<li><p>Verde — Facturas y cobranza.</p></li>
+<li><p>Verde-azulado — Editar los datos físicos del área.</p></li>
+<li><p>Rojo — Inactivar el área.</p></li>
+<li><p>Dorado — Generar el QR de instrucciones de pago.</p></li>
+</ul>
+<p>Para crear un área nueva, solo se piden sus datos físicos (número, tipo, superficie, ubicación) — nace “Disponible”, lista para asignarle un contrato.</p>
+<h2 id="historial-de-contratos">3. Historial de Contratos</h2>
+<p>Se abre desde el botón de historial de un área específica — muestra TODOS los contratos que ha tenido esa área a lo largo del tiempo, del más reciente al más antiguo.</p>
+<h3 id="estatus-de-cada-contrato">3.1 Estatus de cada contrato</h3>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 86%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Estatus</strong></td>
+<td style="text-align: left;"><strong>Qué significa</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vigente</td>
+<td style="text-align: left;">El contrato está dentro de su periodo pactado — todo en orden.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vencido — Mes a mes El</td>
+<td style="text-align: left;">contrato llegó a su fecha de fin y nadie lo renovó ni lo terminó — el sistema lo extiende automáticamente mes con mes hasta que decidas renovarlo o darlo de baja.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Renovado</td>
+<td style="text-align: left;">Un contrato anterior, reemplazado por uno nuevo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Terminado</td>
+<td style="text-align: left;">Se cerró sin renovar — el área quedó disponible.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="qué-se-ve-de-cada-contrato">3.2 Qué se ve de cada contrato</h3>
+<ul>
+<li><p>Cliente y giro comercial.</p></li>
+<li><p>Tipo de renta y monto (fija, variable, o mixta).</p></li>
+<li><p>Mantenimiento, si aplica, como cargo aparte.</p></li>
+<li><p>Fechas de firma, inicio, y fin — con los días de gracia si los hay.</p></li>
+<li><p>Plazo forzoso, incremento pactado, y periodicidad de facturación.</p></li>
+</ul>
+<h3 id="acciones-disponibles-solo-en-contratos-activos">3.3 Acciones disponibles (solo en contratos activos)</h3>
+<ul>
+<li><p>Generar documento — descarga el PDF del contrato (solo plan Premium).</p></li>
+<li><p>Capturar Ventas — solo para renta variable o mixta.</p></li>
+<li><p>Terminar sin renovar — libera el área.</p></li>
+<li><p>Renovar contrato — ver sección 5.</p></li>
+</ul>
+<h2 id="expediente-de-contratos">4. Expediente de Contratos</h2>
+<p>Es la vista general de TODOS los contratos de TODAS tus áreas en una sola tabla, con buscador y filtro por estatus. A diferencia del Historial (que es por área), aquí puedes ver y gestionar cualquier contrato de un vistazo.</p>
+<ul>
+<li><p>Buscador — por número de área o nombre de cliente.</p></li>
+<li><p>Filtro — Todos / Vigentes / Mes a mes / Renovados / Terminados.</p></li>
+<li><p>Clic en el número de área — te manda a Lista de Áreas, ya filtrada a esa área.</p></li>
+<li><p>Columna “Acciones” — Historial (siempre disponible) y, si el contrato está activo, las opciones de renovación correspondientes.</p></li>
+</ul>
+<blockquote>
+<p><strong>Nota:</strong> <em>Usa el Expediente para dar seguimiento general (por ejemplo, revisar cuántos contratos están “Mes a mes” en toda tu propiedad); usa el Historial cuando ya sabes qué área quieres revisar a detalle.</em></p>
+</blockquote>
+<h2 id="crear-o-renovar-un-contrato">5. Crear o renovar un contrato</h2>
+<h3 id="datos-del-arrendatario">5.1 Datos del arrendatario</h3>
+<ul>
+<li>Cliente (de tu catálogo de clientes activos) y giro comercial.</li>
+</ul>
+<h3 id="fechas-y-días-de-gracia">5.2 Fechas y días de gracia</h3>
+<p>Fecha de firma y fecha de inicio — si la firma es anterior al inicio, el sistema calcula automáticamente los días de gracia (tiempo antes de empezar a pagar renta, por ejemplo para remodelar). Mientras el área esté en su periodo de gracia, la facturación automática no genera ningún cobro.</p>
+<h3 id="plazo-y-fecha-de-fin">5.3 Plazo y fecha de fin</h3>
+<p>Captura cualquiera de los 2 (plazo en meses, o fecha de fin) — el otro se calcula solo, y la fecha de fin siempre cae en el último día de un mes.</p>
+<h3 id="periodicidad-de-facturación">5.4 Periodicidad de facturación</h3>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 20%" />
+<col style="width: 59%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Periodicidad</strong></td>
+<td style="text-align: left;"><strong>Se factura cada</strong></td>
+<td style="text-align: left;"><strong>Ejemplo</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mensual</td>
+<td style="text-align: left;">1 mes</td>
+<td style="text-align: left;">Se genera una factura cada mes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trimestral</td>
+<td style="text-align: left;">3 meses</td>
+<td style="text-align: left;">Inicia en enero → se factura en enero, abril, julio, octubre.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Semestral</td>
+<td style="text-align: left;">6 meses</td>
+<td style="text-align: left;">Inicia en enero → se factura en enero y julio.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Anual</td>
+<td style="text-align: left;">12 meses</td>
+<td style="text-align: left;">Se factura una vez al año, en el mes aniversario.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tipo-de-renta">5.5 Tipo de renta</h3>
+<ul>
+<li><p><strong>Fija.</strong> Un monto mensual fijo.</p></li>
+<li><p><strong>Variable.</strong> Un % sobre las ventas netas del arrendatario — se factura manualmente, capturando las ventas del periodo.</p></li>
+<li><p><strong>Mixta.</strong> Una renta base fija más un % sobre ventas.</p></li>
+</ul>
+<blockquote>
+<p><strong>Nota:</strong> <em>Los contratos de renta variable o mixta NO entran a la facturación automática — se facturan a mano, después de capturar las ventas (ver sección 7).</em></p>
+</blockquote>
+<h3 id="mantenimiento">5.6 Mantenimiento</h3>
+<p>Cargo aparte, compatible con cualquier tipo de renta — si es fija, se suma automáticamente a la factura mensual; si es variable o mixta, se suma al capturar las ventas.</p>
+<h3 id="depósito-incremento-y-documento">5.7 Depósito, incremento, y documento</h3>
+<ul>
+<li><p>Depósito en garantía — se factura una sola vez.</p></li>
+<li><p>Incremento pactado — ninguno, % fijo, o indexado a INPC.</p></li>
+<li><p>Documento PDF del contrato — opcional, ya que un área puede no tener contrato físico.</p></li>
+</ul>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Función</strong></td>
+<td style="text-align: left;"><strong>Plan Plus</strong></td>
+<td style="text-align: left;"><strong>Plan Premium</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Registrar contrato en el sistema</td>
+<td style="text-align: left;">Sí</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Descargar el contrato en PDF</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Facturación automática</td>
+<td style="text-align: left;">Sí</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+</tbody>
+</table>
+<h2 id="las-3-formas-de-renovar-un-contrato">6. Las 3 formas de renovar un contrato</h2>
+<p>En cualquiera de los 3 casos, el sistema te muestra primero un borrador — con todo ya calculado y precargado — para que lo revises y confirmes antes de guardar. Nada se guarda automáticamente sin tu confirmación.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 54%" />
+<col style="width: 35%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Forma</strong></td>
+<td style="text-align: left;"><strong>Cómo funciona</strong></td>
+<td style="text-align: left;"><strong>Cuándo aparece</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Renovar contrato</td>
+<td style="text-align: left;">Copia todos los datos del contrato actual, calcula la nueva fecha de inicio, y te pide confirmar el plazo (precargado igual, editable).</td>
+<td style="text-align: left;">Siempre disponible, para cualquier contrato vigente o mes a mes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Renovar con % pactado</td>
+<td style="text-align: left;">Aplica automáticamente el % de incremento fijo que definiste al crear el contrato.</td>
+<td style="text-align: left;">Solo si el contrato tiene “Renovación automática” activada con incremento de % fijo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Renovar con INPC</td>
+<td style="text-align: left;">Consulta automáticamente la variación real del INPC (Banxico) desde el inicio del contrato, y aplica ese % de incremento.</td>
+<td style="text-align: left;">Solo si el contrato tiene “Renovación automática” activada con incremento por INPC.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="captura-de-ventas-renta-variable-o-mixta">7. Captura de ventas (renta variable o mixta)</h2>
+<p>Desde el Historial de Contratos, botón “Capturar Ventas”:</p>
+<p><strong>Paso 1.</strong> Indica el periodo (inicio y fin) que estás reportando.</p>
+<p><strong>Paso 2.</strong> Captura el monto total de ventas netas de ese periodo.</p>
+<p><strong>Paso 3.</strong> El sistema calcula la renta variable, suma la renta base (si es mixta) y el mantenimiento (si aplica), y te muestra el total exacto a cobrar.</p>
+<blockquote>
+<p><strong>Nota:</strong> <em>Ese total no se factura solo — lo generas manualmente desde tu módulo de Facturación, usando el monto que te indica esta pantalla.</em></p>
+</blockquote>
+<h2 id="cómo-funciona-la-facturación-automática">8. Cómo funciona la facturación automática</h2>
+<ul>
+<li><p><strong>Periodo de gracia respetado.</strong> No se genera ningún cobro mientras el área esté dentro de sus días de gracia.</p></li>
+<li><p><strong>Primer periodo prorrateado.</strong> Si el contrato no inicia el día 1 del mes, la primera factura se calcula proporcional a los días reales cubiertos.</p></li>
+<li><p><strong>Contratos “Mes a mes” siguen facturándose.</strong> Un contrato vencido y no renovado sigue generando su factura normalmente, mientras el sistema lo extiende automáticamente cada mes.</p></li>
+<li><p><strong>Nunca se duplica.</strong> Si un área ya tiene una factura generada para el periodo correspondiente, el sistema la omite.</p></li>
+</ul>
+<h2 id="preguntas-frecuentes">9. Preguntas frecuentes</h2>
+<ul>
+<li><p><strong>¿Qué pasa si nadie renueva un contrato a tiempo?</strong> El sistema lo marca “Vencido — Mes a mes” y lo extiende automáticamente cada mes, sin interrumpir la facturación, hasta que decidas renovarlo o terminarlo.</p></li>
+<li><p><strong>¿Puedo cambiar la renta de un contrato ya vigente?</strong> No directamente — termina el contrato actual y crea uno nuevo, o usa “Renovar contrato”.</p></li>
+<li><p><strong>¿Por qué no veo la cuota o el giro en Lista de Áreas?</strong> Esos datos ahora viven en el contrato — consúltalos desde el Historial de Contratos del área, o desde el Expediente.</p></li>
+<li><p><strong>¿Puedo tener un área sin el PDF del contrato adjunto?</strong> Sí — el PDF es opcional; puedes registrar todos los datos del contrato sin necesidad de subir el documento.</p></li>
+<li><p><strong>¿Qué le pasa al depósito cuando renuevo un contrato?</strong> Se factura una sola vez por cliente y área — si ya se facturó antes, no se vuelve a generar al renovar.</p></li>
+</ul>

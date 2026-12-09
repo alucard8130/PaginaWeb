@@ -37,6 +37,13 @@ PRODUCTOS = {
                 "titulo_seo": "Control de ingresos por estacionamiento: cortes, tickets y facturas — GESAC",
                 "descripcion": "Cómo registrar los cortes de tu estacionamiento, importar tickets desde CSV y generar la factura, ya sea plaza propia u operador externo con renta fija.",
             },
+            {
+                "slug": "arrendamiento-areas-comunes",
+                "archivo": "condominios_arrendamientos.html",
+                "titulo": "Arrendamiento de áreas comunes y contratos",
+                "titulo_seo": "Contratos de arrendamiento de áreas comunes: renovación y facturación automática — GESAC",
+                "descripcion": "Cómo administrar el arrendamiento de las áreas comunes de tu propiedad: inventario de áreas, contratos, renovaciones, renta variable y facturación automática.",
+            },
         ],
     },
     "campus": {
