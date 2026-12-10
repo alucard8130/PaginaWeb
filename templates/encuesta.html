@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Encuesta de uso — GESAC Condominios | SoftHeron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#0a0c10; --accent:#c8ff00; --border:rgba(255,255,255,0.1); --mono:'DM Mono',monospace; --display:'Syne',sans-serif; --text:#e8e6e1; --dim:rgba(232,230,225,0.62); --panel:#12151b; }
+    body { background: var(--ink); color: var(--text); font-family: var(--display); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 60px; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .mark { width: 26px; height: 26px; background: var(--accent); color: #0a0c10; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); }
+    main { max-width: 720px; margin: 0 auto; padding: 44px 22px 60px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; line-height: 1.08; margin: 12px 0 12px; }
+    .lead { color: var(--dim); line-height: 1.6; }
+    form { margin-top: 34px; display: grid; gap: 18px; }
+    fieldset { border: 1px solid var(--border); background: var(--panel); padding: 20px 22px 18px; min-width: 0; }
+    legend { float: left; width: 100%; padding: 0 0 12px; font-weight: 700; font-size: 16px; line-height: 1.35; }
+    legend + * { clear: both; }
+    legend small { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-right: 8px; }
+    .op { display: flex; align-items: center; gap: 10px; padding: 9px 0; cursor: pointer; line-height: 1.35; }
+    .op input { accent-color: #c8ff00; width: 18px; height: 18px; flex: none; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+    label.campo { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 7px; }
+    input[type=text], input[type=tel], textarea, select { width: 100%; background: #0a0c10; border: 1px solid var(--border); color: var(--text); padding: 12px 13px; font: inherit; font-size: 15px; }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .btn { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0a0c10; background: var(--accent); border: 0; padding: 16px 28px; cursor: pointer; justify-self: start; }
+    .btn[disabled] { opacity: .5; cursor: wait; }
+    .error { color: #ff8a80; font-size: 14px; min-height: 20px; }
+    .gracias { display: none; border: 1px solid rgba(200,255,0,.4); padding: 34px 28px; margin-top: 34px; }
+    .gracias h2 { font-size: 28px; margin-bottom: 10px; }
+    .gracias p { color: var(--dim); line-height: 1.6; margin-bottom: 20px; }
+    .gracias a { color: var(--accent); }
+    @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } .navbar { padding: 0 16px; } }
+  </style>
+  {% include '_seo.html' %}
+</head>
+<body>
+<nav class="navbar"><a class="logo" href="/"><span class="mark">SH</span>SoftHeron</a></nav>
+<main>
+  <div class="eyebrow">GESAC Condominios</div>
+  <h1>Cuéntanos cómo usas GESAC</h1>
+  <p class="lead">Son 7 preguntas y toman unos 2 minutos. Tus respuestas nos dicen qué mejorar y qué construir después.</p>
+
+  <form id="f" novalidate>
+    <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+
+    <fieldset>
+      <legend><small>1</small>¿Con qué frecuencia usas GESAC?</legend>
+      {% for v, t in frecuencia %}<label class="op"><input type="radio" name="frecuencia" value="{{ v }}" /> {{ t }}</label>{% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend><small>2</small>¿Para qué lo usas? <span style="font-weight:400;color:var(--dim);font-size:14px">(marca todo lo que aplique)</span></legend>
+      <div class="cols">{% for v, t in modulos %}<label class="op"><input type="checkbox" name="usos" value="{{ v }}" /> {{ t }}</label>{% endfor %}</div>
+    </fieldset>
+
+    <fieldset>
+      <legend><small>3</small>¿Qué parte te resulta más útil?</legend>
+      <select name="mas_util"><option value="">Elige una opción</option>{% for v, t in modulos %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+    </fieldset>
+
+    <fieldset>
+      <legend><small>4</small>¿Qué parte te resulta más difícil o confusa?</legend>
+      <select name="mas_dificil"><option value="">Elige una opción</option><option value="ninguno">Ninguna, todo me resulta claro</option>{% for v, t in modulos %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+    </fieldset>
+
+    <fieldset>
+      <legend><small>5</small>Comparado con cómo lo hacías antes, ¿cuánto tiempo te ahorra?</legend>
+      <div class="cols">{% for v, t in ahorro %}<label class="op"><input type="radio" name="ahorro" value="{{ v }}" /> {{ t }}</label>{% endfor %}</div>
+    </fieldset>
+
+    <fieldset>
+      <legend><small>6</small>¿Qué te falta, o qué sigues haciendo fuera del sistema (por ejemplo en Excel)?</legend>
+      <textarea name="falta" maxlength="1500" placeholder="Escribe lo que quieras; es opcional"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend><small>7</small>¿Podemos contactarte para platicar tu experiencia?</legend>
+      <label class="op"><input type="checkbox" name="contactar" value="si" id="contactar" /> Sí, pueden contactarme</label>
+      <div id="tel" style="display:none;margin-top:8px"><label class="campo" for="telefono">Teléfono o WhatsApp</label><input type="tel" id="telefono" name="telefono" maxlength="25" autocomplete="tel" /></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿De qué empresa o condominio eres?</legend>
+      <div class="cols">
+        <div><label class="campo" for="empresa">Empresa</label><input type="text" id="empresa" name="empresa" maxlength="120" value="{{ empresa }}" autocomplete="organization" /></div>
+        <div><label class="campo" for="nombre">Tu nombre (opcional)</label><input type="text" id="nombre" name="nombre" maxlength="120" autocomplete="name" /></div>
+      </div>
+    </fieldset>
+
+    <div class="error" id="error" role="alert"></div>
+    <button class="btn" id="enviar" type="submit">Enviar respuestas</button>
+  </form>
+
+  <div class="gracias" id="gracias" role="status">
+    <h2>¡Gracias por tu respuesta!</h2>
+    <p>Nos ayuda a mejorar GESAC. Si necesitas algo más, escríbenos por <a href="{{ wa_url }}" target="_blank" rel="noopener">WhatsApp</a> o conoce las <a href="/ayuda/condominios">guías de GESAC Condominios</a>.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), err = document.getElementById('error'), btn = document.getElementById('enviar');
+  var c = document.getElementById('contactar'), tel = document.getElementById('tel');
+  c.addEventListener('change', function () { tel.style.display = c.checked ? 'block' : 'none'; });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); err.textContent = '';
+    var fd = new FormData(f), d = {
+      sitio_web: fd.get('sitio_web'), frecuencia: fd.get('frecuencia'), usos: fd.getAll('usos'),
+      mas_util: fd.get('mas_util'), mas_dificil: fd.get('mas_dificil'), ahorro: fd.get('ahorro'),
+      falta: fd.get('falta'), contactar: c.checked, telefono: fd.get('telefono'),
+      empresa: fd.get('empresa'), nombre: fd.get('nombre')
+    };
+    if (!d.frecuencia || !d.usos.length || !d.ahorro) { err.textContent = 'Contesta al menos las preguntas 1, 2 y 5.'; return; }
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch('/encuesta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) { err.textContent = x.j.error || 'No se pudo enviar. Intenta de nuevo.'; btn.disabled = false; btn.textContent = 'Enviar respuestas'; return; }
+        try { if (window.gtag) gtag('event', 'encuesta_enviada'); } catch (e) {}
+        f.style.display = 'none'; document.getElementById('gracias').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function () { err.textContent = 'Sin conexión. Intenta de nuevo.'; btn.disabled = false; btn.textContent = 'Enviar respuestas'; });
+  });
+})();
+</script>
+</body>
+</html>

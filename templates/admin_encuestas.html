@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Encuesta de uso</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0c10; color: #e8e6e1; font-family: system-ui, sans-serif; padding: 28px 22px 60px; max-width: 1000px; margin: 0 auto; }
+    h1 { font-size: 26px; margin-bottom: 6px; } h2 { font-size: 16px; margin: 28px 0 10px; color: #c8ff00; }
+    .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    a.b { color: #0a0c10; background: #c8ff00; text-decoration: none; padding: 9px 16px; font-size: 13px; font-weight: 700; }
+    a.s { color: #c8ff00; font-size: 13px; }
+    .aviso { border: 1px solid #ff8a80; color: #ff8a80; padding: 12px 14px; margin: 14px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { border: 1px solid rgba(255,255,255,.1); background: #12151b; padding: 16px 18px; }
+    .fila { display: grid; grid-template-columns: 1fr 38px; gap: 10px; align-items: center; font-size: 14px; margin: 6px 0; }
+    .barra { height: 6px; background: rgba(255,255,255,.08); margin-top: 3px; } .barra i { display: block; height: 6px; background: #c8ff00; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+    th { color: #9aa0a6; font-weight: 600; } .dim { color: #9aa0a6; }
+  </style>
+</head>
+<body>
+  <div class="top"><h1>Encuesta de uso — GESAC Condominios</h1></div>
+  <div class="top"><a class="b" href="/admin/encuestas.csv">Descargar Excel (CSV)</a><a class="s" href="/admin/logout">Salir</a></div>
+  {% if aviso %}<div class="aviso">{{ aviso }}</div>{% endif %}
+  <p class="dim">{{ r.total }} respuesta{{ '' if r.total == 1 else 's' }} · {{ r.contactar }} aceptan que los contactes</p>
+
+  {% macro bloque(titulo, filas) %}
+  <div class="card"><b>{{ titulo }}</b>
+    {% for t, n, pct in filas %}<div class="fila"><div>{{ t }}<div class="barra"><i style="width: {{ pct }}%"></i></div></div><span class="dim">{{ n }}</span></div>{% else %}<p class="dim" style="margin-top:8px">Sin datos</p>{% endfor %}
+  </div>
+  {% endmacro %}
+  <h2>Resumen</h2>
+  <div class="grid">
+    {{ bloque('Frecuencia de uso', r.frecuencia) }}
+    {{ bloque('Para qué lo usan', r.usos) }}
+    {{ bloque('Parte más útil', r.mas_util) }}
+    {{ bloque('Parte más difícil', r.mas_dificil) }}
+    {{ bloque('Tiempo que ahorra', r.ahorro) }}
+  </div>
+
+  <h2>Respuestas</h2>
+  <table>
+    <tr><th>Fecha</th><th>Empresa</th><th>Qué les falta</th><th>Contacto</th></tr>
+    {% for f in filas %}
+    <tr><td>{{ f.creada.strftime('%d/%m/%Y') }}</td><td>{{ f.empresa or '—' }}{% if f.nombre %}<div class="dim">{{ f.nombre }}</div>{% endif %}</td>
+      <td>{{ f.respuesta.falta or '—' }}</td><td>{% if f.respuesta.contactar %}Sí {{ f.respuesta.telefono }}{% else %}No{% endif %}</td></tr>
+    {% else %}<tr><td colspan="4" class="dim">Todavía no hay respuestas.</td></tr>{% endfor %}
+  </table>
+</body>
+</html>

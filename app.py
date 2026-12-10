@@ -25,6 +25,7 @@ from psycopg.rows import dict_row
 from novedades import NOVEDADES
 from seo import IMAGEN_MARCA, PAGINAS, SITEMAP, SITE_URL
 from guias import PRODUCTOS, guia, contenido
+import encuesta as enc
 
 load_dotenv()
 
@@ -111,7 +112,7 @@ def inyectar_seo():
 
 @app.route("/robots.txt")
 def robots():
-    cuerpo = f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /contacto\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    cuerpo = f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /contacto\nDisallow: /encuesta\n\nSitemap: {SITE_URL}/sitemap.xml\n"
     return app.response_class(cuerpo, mimetype="text/plain")
 
 
@@ -197,6 +198,121 @@ def contacto():
     return jsonify(ok=True, wa_url=wa_url)
 
 
+
+
+# ---------------------------------------------------------------- encuesta de uso (GESAC Condominios)
+_encuestas_por_ip = {}   # ip -> [timestamps]; en memoria
+LIMITE_ENCUESTAS = 15    # por IP y por hora (una oficina comparte IP)
+
+
+def _conexion_db():
+    """Conexión a Postgres si existe DATABASE_URL; si no, None (la encuesta llega solo por correo y log)."""
+    if not DATABASE_URL:
+        return None
+    return connect(DATABASE_URL, row_factory=dict_row)
+
+
+@app.route("/encuesta", methods=["GET", "POST"])
+def encuesta():
+    if request.method == "GET":
+        return render_template(
+            "encuesta.html",
+            empresa=_limpia(request.args.get("empresa"), 120),
+            modulos=enc.MODULOS, frecuencia=enc.FRECUENCIA, ahorro=enc.AHORRO,
+            wa_url=f"https://wa.me/{WHATSAPP_NUMERO}?text={quote('Hola, tengo una duda sobre la encuesta de GESAC')}",
+        )
+
+    datos = request.get_json(silent=True) or {}
+    if datos.get("sitio_web"):   # campo trampa para bots
+        return jsonify(ok=True)
+    ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "") or "").split(",")[0].strip()
+    ahora = time.time()
+    recientes = [t for t in _encuestas_por_ip.get(ip, []) if ahora - t < 3600]
+    if len(recientes) >= LIMITE_ENCUESTAS:
+        _encuestas_por_ip[ip] = recientes
+        return jsonify(ok=False, error="Se enviaron muchas respuestas desde esta red. Intenta más tarde."), 429
+
+    respuesta, error = enc.validar(datos)
+    if error:
+        return jsonify(ok=False, error=error), 400
+    empresa = _limpia(datos.get("empresa"), 120)
+    nombre = _limpia(datos.get("nombre"), 120)
+
+    guardada = False
+    try:
+        conexion = _conexion_db()
+        if conexion is not None:
+            try:
+                enc.guardar(conexion, empresa, nombre, respuesta)
+                guardada = True
+            finally:
+                conexion.close()
+    except Exception:  # noqa: BLE001
+        app.logger.exception("No se pudo guardar la encuesta en la base de datos")
+    try:
+        msg = Message(subject=f"[Encuesta GESAC] {empresa or 'Sin empresa'}", recipients=[CONTACTO_DESTINO],
+                      body=enc.texto_correo(empresa, nombre, respuesta))
+        mail.send(msg)
+        guardada = True
+    except Exception:  # noqa: BLE001
+        app.logger.exception("No se pudo enviar por correo la encuesta")
+    # Siempre queda en el log, para no perder la respuesta si fallan la base y el correo.
+    app.logger.info("ENCUESTA uso: %s | %s | %s", empresa, nombre, respuesta)
+
+    if not guardada:
+        return jsonify(ok=False, error="No pudimos guardar tu respuesta. Intenta de nuevo en unos minutos."), 502
+    recientes.append(ahora)
+    _encuestas_por_ip[ip] = recientes
+    return jsonify(ok=True)
+
+
+@app.route("/admin/encuestas")
+@login_required
+def admin_encuestas():
+    filas, aviso = [], None
+    try:
+        conexion = _conexion_db()
+        if conexion is None:
+            aviso = "No hay base de datos configurada (DATABASE_URL): las respuestas llegan solo por correo."
+        else:
+            try:
+                filas = enc.leer(conexion)
+            finally:
+                conexion.close()
+    except Exception:  # noqa: BLE001
+        app.logger.exception("No se pudieron leer las encuestas")
+        aviso = "No se pudo leer la base de datos."
+    return render_template("admin_encuestas.html", r=enc.resumen(filas), filas=filas, aviso=aviso, enc=enc)
+
+
+@app.route("/admin/encuestas.csv")
+@login_required
+def admin_encuestas_csv():
+    import csv
+    import io
+
+    conexion = _conexion_db()
+    filas = []
+    if conexion is not None:
+        try:
+            filas = enc.leer(conexion)
+        finally:
+            conexion.close()
+    salida = io.StringIO()
+    w = csv.writer(salida)
+    w.writerow(["Fecha", "Empresa", "Nombre"] + [t for _, t in enc.PREGUNTAS_CSV])
+    for f in filas:
+        r = f["respuesta"]
+        w.writerow([
+            f["creada"].strftime("%Y-%m-%d %H:%M"), f["empresa"], f["nombre"],
+            enc.etiqueta(r.get("frecuencia"), enc.FRECUENCIA),
+            "; ".join(enc.etiqueta(u, enc.MODULOS) for u in r.get("usos", [])),
+            enc.etiqueta(r.get("mas_util"), enc.MODULOS), enc.etiqueta(r.get("mas_dificil"), enc.MODULOS),
+            enc.etiqueta(r.get("ahorro"), enc.AHORRO), r.get("falta", ""),
+            "Sí" if r.get("contactar") else "No", r.get("telefono", ""),
+        ])
+    return app.response_class("\ufeff" + salida.getvalue(), mimetype="text/csv",
+                              headers={"Content-Disposition": "attachment; filename=encuesta_uso_gesac.csv"})
 
 
 

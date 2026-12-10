@@ -41,6 +41,11 @@ PAGINAS = {
         "descripcion": "Aprende a marcar tu asistencia con GESAC Checa: desde el celular, con huella o Face ID y en el kiosco con PIN. Y para administradores: configura turnos, kiosco y reportes. Videos guiados con voz.",
         "imagen": IMAGEN_MARCA,
     },
+    "/encuesta": {
+        "titulo": "Encuesta de uso — GESAC Condominios",
+        "descripcion": "Cuéntanos cómo usas GESAC Condominios. Te toma 2 minutos y nos ayuda a mejorarlo.",
+        "imagen": IMAGEN_MARCA,
+    },
     "/mantpro_app": {
         "titulo": "MantPro — Gestión de mantenimiento",
         "descripcion": "MantPro: gestión de mantenimiento con reportes, presupuestos, almacén y análisis de rentabilidad. Bilingüe español e inglés.",
