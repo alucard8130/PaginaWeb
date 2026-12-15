@@ -22,10 +22,10 @@ from flask_mail import Mail, Message
 from psycopg import connect
 from psycopg.rows import dict_row
 
-from novedades import NOVEDADES
-from seo import IMAGEN_MARCA, PAGINAS, SITEMAP, SITE_URL
-from guias import PRODUCTOS, guia, contenido
 import encuesta as enc
+from guias import PRODUCTOS, contenido, guia
+from novedades import NOVEDADES
+from seo import IMAGEN_MARCA, PAGINAS, SITE_URL, SITEMAP
 
 load_dotenv()
 
