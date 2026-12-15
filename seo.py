@@ -31,6 +31,11 @@ PAGINAS = {
         "descripcion": "GymFácil: sistema para administrar gimnasios en México. Socios, membresías, cobros, check-in con QR y página web propia. 10 días gratis.",
         "imagen": IMAGEN_MARCA,
     },
+    "/marketing_digital_ia": {
+        "titulo": "Marketing digital con IA — Página web y redes sociales | SoftHeron",
+        "descripcion": "Marketing digital con inteligencia artificial: página web, calendario de contenido y publicaciones para Facebook, Instagram y TikTok, revisadas por una persona.",
+        "imagen": IMAGEN_MARCA,
+    },
     "/ayuda": {
         "titulo": "Centro de ayuda GESAC — Capacitación, videos y guías",
         "descripcion": "Centro de ayuda de GESAC: videos de capacitación y guías paso a paso para condominios, escuelas, arrendamientos y reloj checador.",
@@ -74,7 +79,7 @@ PAGINAS = {
 }
 
 # Páginas que se listan en sitemap.xml (en orden de importancia)
-SITEMAP = ["/", "/gestor_administrativo", "/novedades", "/gesac_campus", "/gesac_leasing", "/gymfacil",
+SITEMAP = ["/", "/gestor_administrativo", "/novedades", "/gesac_campus", "/gesac_leasing", "/gymfacil", "/marketing_digital_ia",
            "/ayuda", "/ayuda/checa", "/mantpro_app", "/descargas", "/beta", "/politica_privacidad_gesac_condominos"]
 
 

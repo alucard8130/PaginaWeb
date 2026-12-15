@@ -378,6 +378,10 @@ def capacitacion():
 def gymfacil():
     return render_template('gymfacil.html')
 
+@app.route('/marketing_digital_ia')
+def marketing_digital_ia():
+    return render_template('marketing_ia.html')
+
 @app.route('/gesac_leasing')
 def gesac_leasing():
     return render_template('gesac_leasing.html')
